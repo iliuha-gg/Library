@@ -97,7 +97,7 @@ def release_stock(order):
 
 def stripe_sessions():
     """Разрешает только тестовый ключ Stripe."""
-    if not settings.STRIPE_SECRET_KEY.startswith("sk_test_") or (
+    if not settings.STRIPE_SECRET_KEY.startswith(("sk_test_", "rk_test_")) or (
         settings.FREE_DEMO and not settings.STRIPE_WEBHOOK_SECRET.startswith("whsec_")
     ):
         raise CheckoutError(_("Payment is temporarily unavailable."))

@@ -357,9 +357,10 @@ def test_demo_payment_recovery(client, settings, order, sandbox):
 def test_live_key_rejected(settings):
     from orders.services import CheckoutError, stripe_sessions
 
-    settings.STRIPE_SECRET_KEY = "sk_live_disabled"
-    with pytest.raises(CheckoutError):
-        stripe_sessions()
+    for key in ("sk_live_disabled", "rk_live_disabled"):
+        settings.STRIPE_SECRET_KEY = key
+        with pytest.raises(CheckoutError):
+            stripe_sessions()
 
 
 def test_demo_requires_public_webhook(settings, client, book, address, sandbox):
@@ -376,6 +377,7 @@ def test_demo_requires_public_webhook(settings, client, book, address, sandbox):
 @pytest.mark.django_db(transaction=True)
 def test_checkout_without_email(client, book, address, settings, sandbox):
     settings.FREE_DEMO = True
+    settings.STRIPE_SECRET_KEY = "rk_test_mock"
     settings.ORDER_EMAIL_ENABLED = False
     client.post(f"/cart/add/{book.pk}/")
     with patch("orders.tasks.send_mail") as send:
