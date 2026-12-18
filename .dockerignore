@@ -34,3 +34,11 @@ staticfiles/
 
 # Системные файлы macOS
 .DS_Store
+.github/
+.vscode/
+.ruff_cache/
+.pytest_cache/
+*.dump
+*.backup
+*.pem
+*.key

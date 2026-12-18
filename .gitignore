@@ -9,3 +9,13 @@ backups/
 .env.*
 !.env.example
 *.log
+.vscode/
+.ruff_cache/
+.pytest_cache/
+staticfiles/
+*.dump
+*.backup
+*.sqlite3
+*.pem
+*.key
+.coverage
