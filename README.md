@@ -48,73 +48,58 @@ cd Library
   } > .env
 )
 docker compose up -d --build --wait
-docker compose exec web python manage.py seed_books --if-empty
 docker compose exec web python manage.py createsuperuser
+docker compose exec web python manage.py seed_books
 ```
 
+Open the [local store](http://127.0.0.1:8080/books/) or [admin](http://127.0.0.1:8080/admin/).
+The seed command adds 100 books in 10 categories to an empty database. Running it again
+preserves existing prices and stock. Covers load from [Open Library](https://openlibrary.org/dev/docs/api/covers).
 Keep existing database credentials when reusing a volume. See [.env.example](.env.example).
-Open the [store](http://127.0.0.1:8080/), [admin](http://127.0.0.1:8080/admin/) or
-[health check](http://127.0.0.1:8080/health/). Migrations and static collection run at startup.
-
-For local payments, sign in with the [Stripe CLI](https://docs.stripe.com/stripe-cli) and run
-
-```bash
-stripe listen --forward-to http://127.0.0.1:8080/payment/webhook/
-```
-
-Set the sandbox `STRIPE_SECRET_KEY` and the listener's `STRIPE_WEBHOOK_SECRET` in `.env`.
-Run `docker compose up -d --wait` and use [test payment details](https://docs.stripe.com/testing).
 
 ## API
 
-Explore [Swagger UI](http://127.0.0.1:8080/api/docs/) and the [schema](http://127.0.0.1:8080/api/schema/).
-Browse `/api/books/` and `/api/categories/`. POST a username and password to `/api/token/`.
-Use `Authorization: Bearer <access>` and renew tokens at `/api/token/refresh/`.
-Keep the session cookie when adding items at `/api/cart/` and checking out at `/api/orders/`.
-Use `POST /api/orders/{id}/pay/` to retry an existing order.
+Explore [local Swagger UI](http://127.0.0.1:8080/api/docs/), `/api/books/` and `/api/categories/`.
+POST a username and password to `/api/token/`. Send `Authorization: Bearer <access>` and
+renew tokens at `/api/token/refresh/`. Use `/api/cart/` and `/api/orders/` for checkout.
 
 ## Testing
 
 ```bash
 docker compose exec web python manage.py check
-docker compose exec web python manage.py makemigrations --check --dry-run
 docker compose exec web black --check .
 docker compose exec web flake8 .
-docker compose exec web pytest --cov --cov-report=term-missing --cov-report=xml
+docker compose exec web pytest --cov --cov-report=term-missing
 ```
 
-Tests use a separate PostgreSQL database, isolated Redis keys, in-memory mail and mocked
-Stripe calls. The [local run](COVERAGE.md) passed 120 tests with 95.81% statement coverage.
+The [local test run](COVERAGE.md) passed 127 tests with 95.99% statement coverage.
+Tests use a separate PostgreSQL database, isolated Redis keys and mocked Stripe requests.
 
 ## Deployment
 
-[GitHub Actions](.github/workflows/django.yml) tests the app and scans the production image.
-Docker Hub publishing requires `PUBLISH_IMAGE=true`, `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
+[GitHub Actions](.github/workflows/django.yml) runs tests and scans the Docker image.
+The [Blueprint](render.yaml) uses a [Render Free](https://render.com/docs/free) web service
+and Key Value. Use a workspace without a payment method and a separate
+[Neon Free](https://neon.com/pricing) PostgreSQL database with TLS.
 
-1. Connect [render.yaml](render.yaml) to `main` in a [Render Free](https://render.com/docs/free)
-   workspace without a card. Use only the free web and Key Value plans. Deploy after CI passes.
-2. Set `DATABASE_URL` to a separate [Neon Free](https://neon.com/pricing) direct TLS URL.
-   Set a random `DJANGO_SECRET_KEY` of 50+ characters, a sandbox `STRIPE_SECRET_KEY`,
-   Brevo Free `SMTP_USER`, `SMTP_PASSWORD` and a verified `DEFAULT_FROM_EMAIL` (STARTTLS on 2525).
-3. Set `STRIPE_WEBHOOK_SECRET` to `disabled` until Render assigns a hostname. Register
-   `https://<host>/payment/webhook/` for `checkout.session.completed`, `checkout.session.expired`,
-   `checkout.session.async_payment_succeeded` and `checkout.session.async_payment_failed`.
-   Replace `disabled` with that endpoint's own signing secret and verify `/health/`.
+- Set `DATABASE_URL`, a random `DJANGO_SECRET_KEY` of at least 50 characters, SMTP credentials
+  and a verified sender in Render. Render supplies the hostname, HTTPS and Redis URL.
+- To populate an empty demo, set `SEED_CATALOGUE=true` for one deploy, then remove it.
+- Use a sandbox `STRIPE_SECRET_KEY`. Keep `STRIPE_WEBHOOK_SECRET` set to `disabled` until
+  the public HTTPS host is available. Register `/payment/webhook/` for Checkout completion,
+  expiration and asynchronous success or failure. Use that endpoint's own signing secret.
+- Check `/health/` for database and cache connectivity. WhiteNoise serves static files.
 
-Render supplies HTTPS, the hostname and Redis URL. WhiteNoise serves static files.
-The demo sleeps after 15 idle minutes. With `FREE_DEMO=true`, mail runs inline and visits
-trigger daily tasks and at most one overdue reservation check per minute. No visits means
-no scheduled work. Use Compose for NGINX, Celery Worker and Beat. Free quotas can suspend service.
+The free web service sleeps after 15 idle minutes and can pause at quota limits.
+In demo mode, mail runs inline and visits trigger scheduled work. Use Docker Compose
+to run NGINX, Celery Worker and Beat continuously.
 
 ## Security
 
-Keep secrets outside Git. Use a trusted proxy that replaces `X-Forwarded-Proto`.
-[Report vulnerabilities privately](https://github.com/iliuha-gg/Library/security/advisories/new)
-with reproduction steps and impact. Remove credentials, cookies and personal data.
+Keep secrets out of Git. Use separate admin credentials and Stripe sandbox keys for the demo.
+[Report vulnerabilities privately](https://github.com/iliuha-gg/Library/security/advisories/new).
 
 ## AI Usage
 
-AI assisted with implementation, review, translations, tests, deployment settings and refactoring.
-Requests included “Проведи содержательный code review.” and “Создай, проверь и доработай тесты для 2–3 моделей.”
-See [prompt excerpts](AI_PROMPTS.md), [three reviews](AI_REVIEW.md) and
-[coverage](COVERAGE.md) for the Order and OrderItem tests.
+AI assisted with implementation, code review, tests, translations and catalogue descriptions.
+See [prompt excerpts](AI_PROMPTS.md), [review notes](AI_REVIEW.md) and [coverage](COVERAGE.md).

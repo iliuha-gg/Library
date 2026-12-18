@@ -282,7 +282,7 @@ Keep the stock filter and bound ORM parameters. Join both relations and order ca
 
 ### Changes applied
 
-`select_related` loads both relations. The [template](books/templates/books/book_list.html) uses `querystring` and a public fragment. [Signals](books/signals.py) rotate the version after a successful write. The private navigation is rendered for every request. The demo update added title and author search alongside the category filter. A global version invalidates more entries than a per-book key but also covers category renames.
+`select_related` loads both relations. The [template](books/templates/books/book_list.html) uses `querystring` and a public fragment. [Signals](books/signals.py) rotate the version after a successful write. Navigation and cart forms are rendered per request so CSRF tokens stay private. Search matches titles and writers, falling back to the owner name for legacy records without a writer. A global version invalidates more entries than a per-book key but also covers category renames.
 
 ### Final
 
@@ -293,7 +293,7 @@ class BookListView(ActionLogMixin, InStockOnlyMixin, ListView):
     model = Book
     template_name = "books/book_list.html"
     context_object_name = "books"
-    paginate_by = 10
+    paginate_by = 12
 
     def get_queryset(self):
         """Возвращает книги с учётом выбранной категории."""
@@ -306,7 +306,9 @@ class BookListView(ActionLogMixin, InStockOnlyMixin, ListView):
         search = self.request.GET.get("search", "").strip()
         if search:
             queryset = queryset.filter(
-                Q(title__icontains=search) | Q(author__username__icontains=search)
+                Q(title__icontains=search)
+                | Q(writer__icontains=search)
+                | Q(writer="", author__username__icontains=search)
             )
 
         return queryset.order_by("pk")
@@ -321,4 +323,4 @@ class BookListView(ActionLogMixin, InStockOnlyMixin, ListView):
 
 ### Verification
 
-`test_catalogue_query_count` measured three queries for nine books. `test_filters_and_stock`, `test_language_switch`, `test_cached_pages_are_private` and `test_cache_changes_after_commit` passed.
+`test_catalogue_query_count` measured three queries for nine books. `test_filters_and_stock`, `test_language_switch`, `test_cached_pages_are_private`, `test_cache_changes_after_commit`, `test_writer_search` and `test_card_cart_csrf` passed.

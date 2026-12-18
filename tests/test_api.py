@@ -325,3 +325,20 @@ def test_payment_error_is_private(buyer, order, monkeypatch):
     response = buyer.post(f"/api/orders/{order.pk}/pay/")
     assert response.status_code == 409
     assert response.json() == {"detail": "Payment is temporarily unavailable."}
+
+
+def test_book_metadata(buyer, reader, book):
+    reader.is_staff = True
+    reader.save()
+    url = f"/api/books/{book.pk}/"
+    assert (
+        buyer.patch(url, {"cover_url": "https://example.org/book.jpg"}).status_code
+        == 400
+    )
+    cover = "https://covers.openlibrary.org/b/id/15164860-L.jpg?default=false"
+    data = {"writer": "Matt Haig", "isbn": "9780525559474", "cover_url": cover}
+    assert buyer.patch(url, data).json()["author"] == "Matt Haig"
+    assert buyer.get("/api/books/", {"search": data["isbn"]}).json()["count"] == 1
+    assert buyer.patch(url, {"isbn": ""}).json()["isbn"] is None
+    book.refresh_from_db()
+    assert book.author != reader and book.cover_url == cover

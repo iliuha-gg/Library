@@ -1,5 +1,7 @@
 """REST API каталога."""
 
+from django.db.models import Value
+from django.db.models.functions import Coalesce, NullIf
 from django.db.models.deletion import ProtectedError
 from django.utils.translation import gettext as _
 from django_filters import rest_framework as filters
@@ -46,11 +48,15 @@ class BookFilter(filters.FilterSet):
 class BookViewSet(viewsets.ModelViewSet):
     """Каталог книг с поиском и управлением записями."""
 
-    queryset = Book.objects.select_related("category", "author").order_by("pk")
+    queryset = (
+        Book.objects.select_related("category", "author")
+        .alias(public_author=Coalesce(NullIf("writer", Value("")), "author__username"))
+        .order_by("pk")
+    )
     serializer_class = BookSerializer
     permission_classes = [IsOwnerOrReadOnly]
     filterset_class = BookFilter
-    search_fields = ["title", "author__username", "description"]
+    search_fields = ["title", "public_author", "isbn", "description"]
     ordering_fields = ["title", "price", "stock", "id"]
 
     def perform_create(self, serializer):

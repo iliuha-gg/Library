@@ -14,5 +14,6 @@ def show_toolbar(request):
 
 
 DEBUG_TOOLBAR_CONFIG = {
-    "SHOW_TOOLBAR_CALLBACK": "config.settings.development.show_toolbar"
+    "SHOW_COLLAPSED": True,
+    "SHOW_TOOLBAR_CALLBACK": "config.settings.development.show_toolbar",
 }

@@ -20,8 +20,8 @@ class CategoryAdmin(admin.ModelAdmin):
 class BookAdmin(admin.ModelAdmin):
     """Настраивает отображение, фильтрацию и поиск книг в админ-панели."""
 
-    list_display = ("title", "author", "price", "stock", "category")
+    list_display = ("title", "writer", "author", "price", "stock", "category")
 
     list_filter = ("category",)
 
-    search_fields = ("title", "author__username")
+    search_fields = ("title", "writer", "isbn", "author__username")

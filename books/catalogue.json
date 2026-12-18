@@ -1,0 +1,1002 @@
+[
+  {
+    "title": "The Midnight Library",
+    "writer": "Matt Haig",
+    "isbn": "9780525559474",
+    "category": "Fiction",
+    "price": "9.99",
+    "stock": 22,
+    "cover_url": "https://covers.openlibrary.org/b/id/15164860-L.jpg?default=false",
+    "description": "Each volume in a strange library offers Nora Seed a chance to live out a decision she once made differently. She tries on careers, relationships and whole versions of herself, looking for the life she ought to have led. Matt Haig gives the familiar ache of wondering what might have been a gently fantastical setting."
+  },
+  {
+    "title": "Dune",
+    "writer": "Frank Herbert",
+    "isbn": "9780441172719",
+    "category": "Science Fiction",
+    "price": "10.99",
+    "stock": 40,
+    "cover_url": "https://covers.openlibrary.org/b/id/15110282-L.jpg?default=false",
+    "description": "Control of a desert planet passes to the family of Paul Atreides. Its valuable spice makes space travel possible, but survival on Arrakis depends on learning who controls the water. Frank Herbert draws ecology, religion and imperial politics into a struggle in which the most dangerous weapon may be a story people already believe."
+  },
+  {
+    "title": "Atomic Habits",
+    "writer": "James Clear",
+    "isbn": "9780735211292",
+    "category": "Personal Development",
+    "price": "14.99",
+    "stock": 16,
+    "cover_url": "https://covers.openlibrary.org/b/id/12886417-L.jpg?default=false",
+    "description": "James Clear looks at the few seconds before an action becomes automatic. Where are your running shoes, and what happens immediately after you finish a run? Concrete questions like these guide an approach to changing routines through small adjustments to surroundings and rewards. Useful for anyone whose ambitious January plans rarely survive February."
+  },
+  {
+    "title": "The Hobbit",
+    "writer": "J. R. R. Tolkien",
+    "isbn": "9780547928227",
+    "category": "Fantasy",
+    "price": "8.99",
+    "stock": 8,
+    "cover_url": "https://covers.openlibrary.org/b/id/12003329-L.jpg?default=false",
+    "description": "Bilbo Baggins likes a well-stocked pantry and a predictable day. Then a wizard and thirteen dwarves arrive for tea with a proposal involving a distant mountain and a dragon. Songs, riddles and an unexpectedly resourceful burglar make this a splendid adventure to read aloud or a welcoming first journey into Middle-earth."
+  },
+  {
+    "title": "The Great Gatsby",
+    "writer": "F. Scott Fitzgerald",
+    "isbn": "9780743273565",
+    "category": "Classics",
+    "price": "6.99",
+    "stock": 34,
+    "cover_url": "https://covers.openlibrary.org/b/id/14314120-L.jpg?default=false",
+    "description": "Across the bay from a green light, Jay Gatsby opens his house to crowds of strangers on summer nights. His neighbour Nick gradually learns why one guest matters more than all the others. Fitzgerald catches the exhilaration of reinvention and the melancholy of trying to make an old dream come true."
+  },
+  {
+    "title": "The Psychology of Money",
+    "writer": "Morgan Housel",
+    "isbn": "9780857197689",
+    "category": "Business",
+    "price": "14.99",
+    "stock": 26,
+    "cover_url": "https://covers.openlibrary.org/b/id/15256769-L.jpg?default=false",
+    "description": "A janitor quietly accumulates a fortune while a highly paid professional runs through everything he owns. Morgan Housel uses stories like these to explore how temperament, luck and personal history shape financial decisions. Short chapters make it easy to pause and examine your own ideas about risk, security and having enough."
+  },
+  {
+    "title": "Clean Code",
+    "writer": "Robert C. Martin",
+    "isbn": "9780132350884",
+    "category": "Programming & Technology",
+    "price": "34.99",
+    "stock": 44,
+    "cover_url": "https://covers.openlibrary.org/b/id/15126503-L.jpg?default=false",
+    "description": "Two functions can produce identical results yet demand very different amounts of effort from the next person who reads them. Robert C. Martin works through Java examples to explore naming, small functions, error handling and tests. The longer revisions are particularly useful practice for developers learning to explain a code review suggestion."
+  },
+  {
+    "title": "The Silent Patient",
+    "writer": "Alex Michaelides",
+    "isbn": "9781250301697",
+    "category": "Detective & Thriller",
+    "price": "8.99",
+    "stock": 48,
+    "cover_url": "https://covers.openlibrary.org/b/id/8415060-L.jpg?default=false",
+    "description": "Alicia Berenson, a successful painter, stops speaking after the violent death of her husband. A psychotherapist becomes convinced he can reach her and takes a post at the institution where she lives. Diary entries interrupt his account, giving readers a second perspective on a case that has become a very personal obsession."
+  },
+  {
+    "title": "Sapiens",
+    "writer": "Yuval Noah Harari",
+    "isbn": "9780062316110",
+    "category": "History",
+    "price": "13.99",
+    "stock": 30,
+    "cover_url": "https://covers.openlibrary.org/b/id/11237094-L.jpg?default=false",
+    "description": "Yuval Noah Harari takes an unusually long view of human history, from early foraging communities to modern laboratories. He asks how strangers came to cooperate in vast numbers and what agriculture, money and science changed along the way. A wide-ranging introduction for readers who enjoy debating large claims across several disciplines."
+  },
+  {
+    "title": "Thinking, Fast and Slow",
+    "writer": "Daniel Kahneman",
+    "isbn": "9780374533557",
+    "category": "Psychology",
+    "price": "14.99",
+    "stock": 12,
+    "cover_url": "https://covers.openlibrary.org/b/id/7889800-L.jpg?default=false",
+    "description": "Try answering a simple arithmetic puzzle before reading Daniel Kahneman's explanation of why the obvious answer feels so convincing. Small experiments like this introduce two modes of thinking and their roles in judgement. The discussion ranges from shopping decisions to expert predictions, with particular attention to the confidence we place in unreliable impressions."
+  },
+  {
+    "title": "The Alchemist",
+    "writer": "Paulo Coelho",
+    "isbn": "9780062315007",
+    "category": "Fiction",
+    "price": "8.99",
+    "stock": 39,
+    "cover_url": "https://covers.openlibrary.org/b/id/15091614-L.jpg?default=false",
+    "description": "A recurring dream sends Santiago, a young Andalusian shepherd, across the sea in search of buried treasure. In the markets and deserts of North Africa he learns to recognise unlikely teachers. Paulo Coelho tells his story with the spare rhythms of a folk tale, leaving plenty of room for readers to consider their own ambitions."
+  },
+  {
+    "title": "1984",
+    "writer": "George Orwell",
+    "isbn": "9780451524935",
+    "category": "Science Fiction",
+    "price": "7.99",
+    "stock": 11,
+    "cover_url": "https://covers.openlibrary.org/b/id/15286255-L.jpg?default=false",
+    "description": "Winston Smith earns his living revising old newspapers to match the Party's latest claims. At home, just beyond the gaze of a telescreen, he begins a diary. George Orwell turns the simple act of recording a memory into a dangerous rebellion in a novel for anyone curious about the relationship between language and power."
+  },
+  {
+    "title": "The 7 Habits of Highly Effective People",
+    "writer": "Stephen R. Covey",
+    "isbn": "9781451639612",
+    "category": "Personal Development",
+    "price": "12.99",
+    "stock": 33,
+    "cover_url": "https://covers.openlibrary.org/b/id/15255539-L.jpg?default=false",
+    "description": "Stephen Covey organises his advice around habits that begin with personal responsibility and extend to working well with others. Exercises invite readers to set priorities, listen closely and think through difficult agreements. A notebook helps when turning the broad principles into decisions about how to spend an ordinary working week."
+  },
+  {
+    "title": "The Lord of the Rings",
+    "writer": "J. R. R. Tolkien",
+    "isbn": "9780618640157",
+    "category": "Fantasy",
+    "price": "19.99",
+    "stock": 25,
+    "cover_url": "https://covers.openlibrary.org/b/id/8314542-L.jpg?default=false",
+    "description": "An inheritance draws Frodo Baggins away from the lanes of the Shire towards a land where an ancient enemy is gathering strength. Companions from divided kingdoms offer their help. Tolkien gives even the smallest detour a history, rewarding anyone who loves maps, half-remembered songs and the stubborn courage of ordinary travellers."
+  },
+  {
+    "title": "Animal Farm",
+    "writer": "George Orwell",
+    "isbn": "9780451526342",
+    "category": "Classics",
+    "price": "5.99",
+    "stock": 5,
+    "cover_url": "https://covers.openlibrary.org/b/id/15275294-L.jpg?default=false",
+    "description": "The animals of Manor Farm drive out their human master and set down rules for a fairer life. Soon the wording on the barn wall deserves a second look. Orwell's compact political fable rewards close attention to slogans, songs and the small revisions through which a shared memory can be transformed."
+  },
+  {
+    "title": "Rich Dad Poor Dad",
+    "writer": "Robert T. Kiyosaki",
+    "isbn": "9781612681139",
+    "category": "Business",
+    "price": "12.99",
+    "stock": 43,
+    "cover_url": "https://covers.openlibrary.org/b/id/14675319-L.jpg?default=false",
+    "description": "Robert Kiyosaki recalls the contrasting lessons he associates with his father and a friend's father. Their different views of salaries, property and business ownership introduce a discussion of cash flow and financial independence. An accessible starting point for readers who want to debate familiar assumptions about work and money with a critical eye."
+  },
+  {
+    "title": "Fluent Python",
+    "writer": "Luciano Ramalho",
+    "isbn": "9781492056355",
+    "category": "Programming & Technology",
+    "price": "49.99",
+    "stock": 15,
+    "cover_url": "https://covers.openlibrary.org/b/id/10290195-L.jpg?default=false",
+    "description": "Once you know Python syntax, what makes a class feel as natural to use as a built-in collection? Luciano Ramalho starts with the data model and follows its consequences through sequences, functions and objects. Working programmers can dip into the examples to see how familiar language features cooperate behind the scenes."
+  },
+  {
+    "title": "Gone Girl",
+    "writer": "Gillian Flynn",
+    "isbn": "9780307588371",
+    "category": "Detective & Thriller",
+    "price": "9.99",
+    "stock": 19,
+    "cover_url": "https://covers.openlibrary.org/b/id/11568078-L.jpg?default=false",
+    "description": "On their fifth wedding anniversary, Nick Dunne comes home to find his wife missing. As cameras gather outside, even a poorly timed smile begins to look incriminating. Gillian Flynn alternates Nick's account with Amy's diary in a darkly funny thriller about marriage and the stories couples rehearse for an audience."
+  },
+  {
+    "title": "Guns, Germs, and Steel",
+    "writer": "Jared Diamond",
+    "isbn": "9780393317558",
+    "category": "History",
+    "price": "15.99",
+    "stock": 47,
+    "cover_url": "https://covers.openlibrary.org/b/id/12863097-L.jpg?default=false",
+    "description": "A question posed in New Guinea sends Jared Diamond in search of explanations for striking differences in the histories of human societies. He follows crops, domesticated animals and infectious diseases across continents. Readers interested in geography will find an ambitious argument about environmental advantages and plenty of material for further investigation."
+  },
+  {
+    "title": "Influence",
+    "writer": "Robert B. Cialdini",
+    "isbn": "9780061241895",
+    "category": "Psychology",
+    "price": "18.99",
+    "stock": 29,
+    "cover_url": "https://covers.openlibrary.org/b/id/9257169-L.jpg?default=false",
+    "description": "A free sample, a limited offer and a crowded restaurant each exert a different kind of pressure on a decision. Robert Cialdini combines social psychology with observations from the world of professional persuasion. Recognising the mechanisms at work makes ordinary sales pitches an interesting exercise for curious shoppers and marketing students alike."
+  },
+  {
+    "title": "The Kite Runner",
+    "writer": "Khaled Hosseini",
+    "isbn": "9781594631931",
+    "category": "Fiction",
+    "price": "10.99",
+    "stock": 10,
+    "cover_url": "https://covers.openlibrary.org/b/id/12728870-L.jpg?default=false",
+    "description": "In Kabul, two boys spend a winter afternoon chasing a kite. What happens that day follows Amir through exile and into adulthood in California. A summons from an old family friend draws him back towards Afghanistan in this intimate novel about the loyalties children inherit and the debts adults feel compelled to repay."
+  },
+  {
+    "title": "Neuromancer",
+    "writer": "William Gibson",
+    "isbn": "9780441569595",
+    "category": "Science Fiction",
+    "price": "9.99",
+    "stock": 28,
+    "cover_url": "https://covers.openlibrary.org/b/id/15237328-L.jpg?default=false",
+    "description": "Case was once a gifted hacker. Stranded in a neon port district and desperate to return to cyberspace, he accepts an offer from an employer with an alarming talent for secrecy. Gibson's clipped prose drops readers straight into a world of body modifications, corporate fortresses and intelligences with agendas of their own."
+  },
+  {
+    "title": "How to Win Friends and Influence People",
+    "writer": "Dale Carnegie",
+    "isbn": "9780671723651",
+    "category": "Personal Development",
+    "price": "9.99",
+    "stock": 50,
+    "cover_url": "https://covers.openlibrary.org/b/id/7895280-L.jpg?default=false",
+    "description": "Remembering a name, asking a sincere question and letting another person finish a story sound simple until a conversation turns difficult. Dale Carnegie illustrates his advice with anecdotes from business and public life. Readers interested in the history of popular self-improvement will recognise the roots of many modern guides to communication."
+  },
+  {
+    "title": "The Way of Kings",
+    "writer": "Brandon Sanderson",
+    "isbn": "9780765326355",
+    "category": "Fantasy",
+    "price": "13.99",
+    "stock": 42,
+    "cover_url": "https://covers.openlibrary.org/b/id/7429768-L.jpg?default=false",
+    "description": "On a plateau split by deep chasms, armies compete for prizes left behind by immense creatures. A disgraced soldier carries bridges into battle while a young scholar prepares a daring theft far away. Readers who like elaborate magic and political intrigue can follow the threads across a world shaped by devastating storms."
+  },
+  {
+    "title": "Crime and Punishment",
+    "writer": "Fyodor Dostoevsky",
+    "isbn": "9780679734505",
+    "category": "Classics",
+    "price": "10.99",
+    "stock": 22,
+    "cover_url": "https://covers.openlibrary.org/b/id/14598234-L.jpg?default=false",
+    "description": "A former student walks the hot streets of Saint Petersburg, nursing a theory about who may step outside the moral law. An act of violence puts that theory under unbearable pressure. Dostoevsky turns cramped lodgings and chance conversations into the setting for a psychological drama about guilt, pride and the possibility of compassion."
+  },
+  {
+    "title": "The Lean Startup",
+    "writer": "Eric Ries",
+    "isbn": "9780307887894",
+    "category": "Business",
+    "price": "16.99",
+    "stock": 14,
+    "cover_url": "https://covers.openlibrary.org/b/id/7104760-L.jpg?default=false",
+    "description": "How can a small team tell whether its customers actually want the product it is building? Eric Ries draws on his own startup experience to describe experiments that test assumptions early. Examples of product launches and changes of direction help founders distinguish a useful measurement from a number that simply looks impressive."
+  },
+  {
+    "title": "Python Crash Course",
+    "writer": "Eric Matthes",
+    "isbn": "9781718502703",
+    "category": "Programming & Technology",
+    "price": "27.99",
+    "stock": 32,
+    "cover_url": "https://covers.openlibrary.org/b/id/15225531-L.jpg?default=false",
+    "description": "Eric Matthes takes beginners from their first variables and loops to projects they can run and share. Along the way, small exercises introduce classes, files, exceptions and testing. Building a game, exploring data and putting together a web application give each new Python skill a practical place to take root."
+  },
+  {
+    "title": "And Then There Were None",
+    "writer": "Agatha Christie",
+    "isbn": "9780062073488",
+    "category": "Detective & Thriller",
+    "price": "7.99",
+    "stock": 2,
+    "cover_url": "https://covers.openlibrary.org/b/id/12854241-L.jpg?default=false",
+    "description": "Ten strangers accept invitations to an island off the Devon coast. Their hosts are conspicuously absent, a recording levels disturbing accusations and a rhyme hangs on the wall of each bedroom. Agatha Christie strips the country-house mystery down to a closed circle of suspects with every reason to fear one another."
+  },
+  {
+    "title": "SPQR",
+    "writer": "Mary Beard",
+    "isbn": "9780871404237",
+    "category": "History",
+    "price": "12.99",
+    "stock": 3,
+    "cover_url": "https://covers.openlibrary.org/b/id/7390155-L.jpg?default=false",
+    "description": "Mary Beard begins with a conspiracy in the Roman Republic and works backwards to the stories Romans told about their beginnings. Inscriptions, political speeches and household objects bring competing versions of the city into view. A lively choice for anyone curious about citizenship and everyday life as well as generals and emperors."
+  },
+  {
+    "title": "Stumbling on Happiness",
+    "writer": "Daniel Gilbert",
+    "isbn": "9781400077427",
+    "category": "Psychology",
+    "price": "11.99",
+    "stock": 46,
+    "cover_url": "https://covers.openlibrary.org/b/id/6738065-L.jpg?default=false",
+    "description": "Imagine how you will feel a year after moving somewhere new. Which details did your imagination supply and which did it quietly leave out? Daniel Gilbert uses mischievous examples and psychological experiments to examine our remarkably patchy ability to anticipate precisely what will make a future version of ourselves happy."
+  },
+  {
+    "title": "Everything I Never Told You",
+    "writer": "Celeste Ng",
+    "isbn": "9780143127550",
+    "category": "Fiction",
+    "price": "8.99",
+    "stock": 27,
+    "cover_url": "https://covers.openlibrary.org/b/id/12178284-L.jpg?default=false",
+    "description": "Lydia Lee is missing. Her parents are certain they know their favourite daughter, yet each remembers a girl shaped by a different set of hopes. Moving between generations of a Chinese American family in small-town Ohio, Celeste Ng builds a quiet mystery out of all the things that go unsaid around the dinner table."
+  },
+  {
+    "title": "Foundation",
+    "writer": "Isaac Asimov",
+    "isbn": "9780553293357",
+    "category": "Science Fiction",
+    "price": "8.99",
+    "stock": 0,
+    "cover_url": "https://covers.openlibrary.org/b/id/9300825-L.jpg?default=false",
+    "description": "Mathematician Hari Seldon predicts the collapse of a galactic empire and sends a group of scholars to its remote frontier. Generations pass, turning each solution into somebody else's problem. These linked stories are a treat for readers who would rather watch a crisis unfold across a negotiating table than a battlefield."
+  },
+  {
+    "title": "Deep Work",
+    "writer": "Cal Newport",
+    "isbn": "9781455586691",
+    "category": "Personal Development",
+    "price": "11.99",
+    "stock": 21,
+    "cover_url": "https://covers.openlibrary.org/b/id/14859612-L.jpg?default=false",
+    "description": "A morning broken into dozens of short replies leaves little space for learning a demanding skill. Cal Newport examines how writers, academics and other professionals protect stretches of uninterrupted attention. Several contrasting schedules offer practical starting points for readers trying to fit concentrated work around meetings, messages and family commitments."
+  },
+  {
+    "title": "The Ocean at the End of the Lane",
+    "writer": "Neil Gaiman",
+    "isbn": "9780062255655",
+    "category": "Fantasy",
+    "price": "8.99",
+    "stock": 3,
+    "cover_url": "https://covers.openlibrary.org/b/id/14656576-L.jpg?default=false",
+    "description": "A man attending a funeral takes a familiar country road and finds himself remembering the girl who called a farm pond an ocean. Childhood fears return with startling precision. Neil Gaiman slips the uncanny into kitchens and bedrooms so naturally that even a perfectly ordinary family meal begins to feel dangerous."
+  },
+  {
+    "title": "Pride and Prejudice",
+    "writer": "Jane Austen",
+    "isbn": "9780141439518",
+    "category": "Classics",
+    "price": "6.99",
+    "stock": 39,
+    "cover_url": "https://covers.openlibrary.org/b/id/12645114-L.jpg?default=false",
+    "description": "The arrival of a wealthy bachelor gives Mrs Bennet fresh hope for her five daughters. Elizabeth is more interested in the extraordinary rudeness of his friend Mr Darcy. Jane Austen makes a dance, a letter and an awkward visit carry enormous weight in this sparkling comedy of manners and mistaken first impressions."
+  },
+  {
+    "title": "Good to Great",
+    "writer": "Jim Collins",
+    "isbn": "9780066620992",
+    "category": "Business",
+    "price": "19.99",
+    "stock": 31,
+    "cover_url": "https://covers.openlibrary.org/b/id/14620216-L.jpg?default=false",
+    "description": "Jim Collins and his researchers compare businesses that sustained a marked improvement in performance with peers that followed a different path. The resulting case studies explore leadership, hiring and the discipline of choosing what to leave out. Managers and business students will find plenty of claims to test against organisations they know."
+  },
+  {
+    "title": "The Pragmatic Programmer",
+    "writer": "Andrew Hunt, Dave Thomas",
+    "isbn": "9780201616224",
+    "category": "Programming & Technology",
+    "price": "32.99",
+    "stock": 49,
+    "cover_url": "https://covers.openlibrary.org/b/id/7386133-L.jpg?default=false",
+    "description": "Andrew Hunt and Dave Thomas collect lessons from the everyday work of maintaining software. Chapters on automation, debugging and communicating with users sit alongside advice on designing code that can change. The exercises make good discussion starters for a small development team or a pair of programmers working through their first substantial project."
+  },
+  {
+    "title": "The Girl with the Dragon Tattoo",
+    "writer": "Stieg Larsson",
+    "isbn": "9780307454546",
+    "category": "Detective & Thriller",
+    "price": "10.99",
+    "stock": 7,
+    "cover_url": "https://covers.openlibrary.org/b/id/10544669-L.jpg?default=false",
+    "description": "A journalist facing professional disgrace is hired to investigate a decades-old disappearance within a powerful Swedish family. An exceptionally skilled researcher brings her own methods to the search. Financial intrigue and a trail of old photographs give this dark crime novel the patient rhythm of an investigation spreading across generations."
+  },
+  {
+    "title": "The Silk Roads",
+    "writer": "Peter Frankopan",
+    "isbn": "9781101912379",
+    "category": "History",
+    "price": "16.99",
+    "stock": 35,
+    "cover_url": "https://covers.openlibrary.org/b/id/8848108-L.jpg?default=false",
+    "description": "Follow a bolt of silk westwards and the familiar map of world history starts to look different. Peter Frankopan places the trade routes crossing Asia at the centre of a story about merchants, faiths and empires. His account stretches from ancient exchanges to modern struggles over energy supplies and political influence."
+  },
+  {
+    "title": "Quiet",
+    "writer": "Susan Cain",
+    "isbn": "9780307352156",
+    "category": "Psychology",
+    "price": "12.99",
+    "stock": 17,
+    "cover_url": "https://covers.openlibrary.org/b/id/8142530-L.jpg?default=false",
+    "description": "Susan Cain traces the rise of a cultural preference for outgoing personalities through classrooms, offices and popular advice. Interviews with quieter people reveal the work that can happen away from a crowded meeting. Parents, teachers and team leaders may find themselves reconsidering who gets heard when participation is measured by speaking up."
+  },
+  {
+    "title": "Never Let Me Go",
+    "writer": "Kazuo Ishiguro",
+    "isbn": "9781400078776",
+    "category": "Fiction",
+    "price": "9.99",
+    "stock": 44,
+    "cover_url": "https://covers.openlibrary.org/b/id/13160732-L.jpg?default=false",
+    "description": "Kathy remembers the collections of carefully guarded treasures, art lessons and small cruelties of boarding school at Hailsham. Only gradually does the purpose of her unusual education come into focus. The matter-of-fact tenderness of her voice makes this unsettling story of friendship and first love especially rewarding for readers who enjoy piecing together clues."
+  },
+  {
+    "title": "Fahrenheit 451",
+    "writer": "Ray Bradbury",
+    "isbn": "9781451673319",
+    "category": "Science Fiction",
+    "price": "8.99",
+    "stock": 16,
+    "cover_url": "https://covers.openlibrary.org/b/id/15265557-L.jpg?default=false",
+    "description": "Guy Montag is a fireman whose job is to burn books. A young neighbour with a habit of asking awkward questions unsettles his comfortable routine. In a city alive with enormous screens and incessant noise, Bradbury makes the silence of someone sitting alone with a page feel almost impossibly precious."
+  },
+  {
+    "title": "The Power of Habit",
+    "writer": "Charles Duhigg",
+    "isbn": "9780812981605",
+    "category": "Personal Development",
+    "price": "13.99",
+    "stock": 38,
+    "cover_url": "https://covers.openlibrary.org/b/id/15266525-L.jpg?default=false",
+    "description": "Charles Duhigg follows a pattern of cues, routines and rewards through individual lives, company practices and social movements. A story about a struggling sports team sits alongside an investigation of shopping habits. The reporting will appeal to anyone who has wondered why a familiar behaviour returns even after a determined effort to change."
+  },
+  {
+    "title": "The Name of the Wind",
+    "writer": "Patrick Rothfuss",
+    "isbn": "9780756404741",
+    "category": "Fantasy",
+    "price": "11.99",
+    "stock": 30,
+    "cover_url": "https://covers.openlibrary.org/b/id/8259359-L.jpg?default=false",
+    "description": "The innkeeper has a remarkably good reason for knowing so many stories about the legendary Kvothe. Given the chance to tell his own, he begins with travelling musicians, a devastating loss and the price of a university education. Music and mischief run through this fantasy about the distance between a person and a reputation."
+  },
+  {
+    "title": "Jane Eyre",
+    "writer": "Charlotte Brontë",
+    "isbn": "9780141441146",
+    "category": "Classics",
+    "price": "7.99",
+    "stock": 10,
+    "cover_url": "https://covers.openlibrary.org/b/id/109090-L.jpg?default=false",
+    "description": "An orphan with a fierce sense of justice grows up to take a position as governess at Thornfield Hall. Its master proves an absorbing conversational opponent, while strange sounds disturb the house at night. Charlotte Brontë combines Gothic suspense with a heroine determined to earn a living and make her own moral choices."
+  },
+  {
+    "title": "Zero to One",
+    "writer": "Peter Thiel, Blake Masters",
+    "isbn": "9780753555194",
+    "category": "Business",
+    "price": "13.99",
+    "stock": 48,
+    "cover_url": "https://covers.openlibrary.org/b/id/8788173-L.jpg?default=false",
+    "description": "Peter Thiel and Blake Masters ask what makes a genuinely original business possible. Drawing on lectures given at Stanford, they examine competitive markets, founding teams and the advantages of committing to an unusual idea. The strongest invitation here is to argue back and work out which assumptions your own industry takes for granted."
+  },
+  {
+    "title": "Designing Data-Intensive Applications",
+    "writer": "Martin Kleppmann",
+    "isbn": "9781449373320",
+    "category": "Programming & Technology",
+    "price": "42.99",
+    "stock": 20,
+    "cover_url": "https://covers.openlibrary.org/b/id/8434671-L.jpg?default=false",
+    "description": "A database write succeeds on one machine just as a network connection fails. What will the next reader see? Martin Kleppmann builds from storage engines to replication, transactions and stream processing, explaining the trade-offs behind common design choices. Backend developers will find a shared vocabulary for discussing failure and consistency."
+  },
+  {
+    "title": "The Girl on the Train",
+    "writer": "Paula Hawkins",
+    "isbn": "9781594633669",
+    "category": "Detective & Thriller",
+    "price": "8.99",
+    "stock": 24,
+    "cover_url": "https://covers.openlibrary.org/b/id/10654893-L.jpg?default=false",
+    "description": "From the same train window each morning Rachel watches a couple on a terrace and invents a happy life for them. One glimpse of something unexpected gives her a reason to enter their world. Shifting narrators and gaps in memory keep the reader questioning just how much a witness can know."
+  },
+  {
+    "title": "The Second World War",
+    "writer": "John Keegan",
+    "isbn": "9780143035732",
+    "category": "History",
+    "price": "18.99",
+    "stock": 6,
+    "cover_url": "https://covers.openlibrary.org/b/id/111195-L.jpg?default=false",
+    "description": "John Keegan moves between the decisions of senior commanders and the experience of combat on land, at sea and in the air. Detailed accounts of pivotal campaigns anchor his wider history of the conflict. The book is particularly useful for tracing how geography, logistics and industrial resources constrained military choices."
+  },
+  {
+    "title": "Flow",
+    "writer": "Mihaly Csikszentmihalyi",
+    "isbn": "9780061339202",
+    "category": "Psychology",
+    "price": "15.99",
+    "stock": 34,
+    "cover_url": "https://covers.openlibrary.org/b/id/9082625-L.jpg?default=false",
+    "description": "A climber absorbed in a difficult route and a musician absorbed in a passage can lose track of time in surprisingly similar ways. Mihaly Csikszentmihalyi explores the conditions that make such experiences possible. His interviews give a human dimension to questions about attention, challenge and the satisfaction of developing a skill."
+  },
+  {
+    "title": "Their Eyes Were Watching God",
+    "writer": "Zora Neale Hurston",
+    "isbn": "9780061120060",
+    "category": "Fiction",
+    "price": "11.99",
+    "stock": 15,
+    "cover_url": "https://covers.openlibrary.org/b/id/8460488-L.jpg?default=false",
+    "description": "Janie Crawford comes home to Eatonville wearing overalls and carrying a story her neighbours can only guess at. Over an evening with a trusted friend, she recounts three marriages and a long search for a voice of her own. Hurston catches the humour of porch conversations and the wild beauty of the Florida landscape."
+  },
+  {
+    "title": "The Hitchhiker's Guide to the Galaxy",
+    "writer": "Douglas Adams",
+    "isbn": "9780345391803",
+    "category": "Science Fiction",
+    "price": "9.99",
+    "stock": 33,
+    "cover_url": "https://covers.openlibrary.org/b/id/8774325-L.jpg?default=false",
+    "description": "Arthur Dent is already having trouble saving his house from a bulldozer when a second demolition crew arrives to deal with the entire planet. Fortunately, his friend Ford knows how to hitch a lift. Douglas Adams treats the bewildering scale of the universe with the dry impatience of a commuter facing yet another delay."
+  },
+  {
+    "title": "Mindset",
+    "writer": "Carol S. Dweck",
+    "isbn": "9780345472328",
+    "category": "Personal Development",
+    "price": "12.99",
+    "stock": 9,
+    "cover_url": "https://covers.openlibrary.org/b/id/15143681-L.jpg?default=false",
+    "description": "How does a child interpret a difficult maths problem after being praised for intelligence? Carol Dweck examines beliefs about ability and the way they can influence responses to mistakes. Examples from sport, education and relationships give coaches and parents a chance to rethink the language they use when someone is struggling."
+  },
+  {
+    "title": "A Wizard of Earthsea",
+    "writer": "Ursula K. Le Guin",
+    "isbn": "9780547773742",
+    "category": "Fantasy",
+    "price": "9.99",
+    "stock": 47,
+    "cover_url": "https://covers.openlibrary.org/b/id/10509685-L.jpg?default=false",
+    "description": "A gifted boy from a remote island goes away to study magic and discovers how much damage a single act of pride can do. Ged's journey takes him across an archipelago where knowing the true name of a thing confers power. Le Guin packs a striking meditation on responsibility into a slender adventure."
+  },
+  {
+    "title": "Frankenstein",
+    "writer": "Mary Shelley",
+    "isbn": "9780141439471",
+    "category": "Classics",
+    "price": "5.99",
+    "stock": 27,
+    "cover_url": "https://covers.openlibrary.org/b/id/109033-L.jpg?default=false",
+    "description": "A polar explorer rescues a stranger on the ice and hears the story of an experiment that succeeded too well. Victor Frankenstein's ambition to create life raises questions he is unprepared to answer. Nested accounts give this early work of science fiction its unsettling power, especially when the creation speaks for himself."
+  },
+  {
+    "title": "Shoe Dog",
+    "writer": "Phil Knight",
+    "isbn": "9781501135927",
+    "category": "Business",
+    "price": "12.99",
+    "stock": 19,
+    "cover_url": "https://covers.openlibrary.org/b/id/8184998-L.jpg?default=false",
+    "description": "Before the famous swoosh there was a young runner selling Japanese shoes from the boot of a car. Phil Knight remembers anxious meetings with bankers, shipments that might never arrive and the eccentric colleagues who helped build Nike. His memoir captures the peculiar loneliness of keeping a growing company just ahead of its bills."
+  },
+  {
+    "title": "Introduction to Algorithms",
+    "writer": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein",
+    "isbn": "9780262033848",
+    "category": "Programming & Technology",
+    "price": "59.99",
+    "stock": 37,
+    "cover_url": "https://covers.openlibrary.org/b/id/11106524-L.jpg?default=false",
+    "description": "From sorting an array to finding paths through a graph, this substantial textbook pairs algorithm descriptions with proofs and careful analysis of running time. Language-independent pseudocode keeps the emphasis on the underlying ideas. Students can work through the exercises in sequence, while experienced programmers can return to individual chapters as a reference."
+  },
+  {
+    "title": "The Secret History",
+    "writer": "Donna Tartt",
+    "isbn": "9781400031702",
+    "category": "Detective & Thriller",
+    "price": "11.99",
+    "stock": 41,
+    "cover_url": "https://covers.openlibrary.org/b/id/7891406-L.jpg?default=false",
+    "description": "Richard Papen arrives at a Vermont college and wins admission to a small, intensely private circle of classics students. We learn almost immediately that one of them will die. Donna Tartt spends the novel exploring how beauty, privilege and a desperate wish to belong can draw intelligent people towards catastrophe."
+  },
+  {
+    "title": "The Boys in the Boat",
+    "writer": "Daniel James Brown",
+    "isbn": "9780143125471",
+    "category": "History",
+    "price": "10.99",
+    "stock": 23,
+    "cover_url": "https://covers.openlibrary.org/b/id/12722401-L.jpg?default=false",
+    "description": "Nine young Americans prepare to row at the 1936 Berlin Olympics. Their route there runs through cold mornings on Seattle's waterways and the hardships of the Great Depression. Daniel James Brown follows Joe Rantz and his teammates with a fine ear for the tiny adjustments that turn individual effort into collective rhythm."
+  },
+  {
+    "title": "Emotional Intelligence",
+    "writer": "Daniel Goleman",
+    "isbn": "9780553383713",
+    "category": "Psychology",
+    "price": "13.99",
+    "stock": 0,
+    "cover_url": "https://covers.openlibrary.org/b/id/370147-L.jpg?default=false",
+    "description": "A flash of anger can undo hours of careful preparation for a conversation. Daniel Goleman explores how people recognise feelings, manage impulses and pick up emotional cues from others. Moving between childhood, relationships and the workplace, he considers which of these abilities might be strengthened through sustained practice and education."
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "writer": "Harper Lee",
+    "isbn": "9780061120084",
+    "category": "Fiction",
+    "price": "8.99",
+    "stock": 1,
+    "cover_url": "https://covers.openlibrary.org/b/id/15162569-L.jpg?default=false",
+    "description": "Scout Finch has a summer to fill, a mysterious neighbour to investigate and an older brother determined to grow up. When her father defends a Black man accused of a crime in their Alabama town, the children's games acquire a darker context. Harper Lee lets a sharp-eyed child expose the contradictions of adult justice."
+  },
+  {
+    "title": "The Martian",
+    "writer": "Andy Weir",
+    "isbn": "9780804139021",
+    "category": "Science Fiction",
+    "price": "10.99",
+    "stock": 50,
+    "cover_url": "https://covers.openlibrary.org/b/id/14641755-L.jpg?default=false",
+    "description": "Left behind on Mars with limited supplies, astronaut Mark Watney takes stock of his potatoes, tools and spectacularly bad luck. His mission logs turn chemistry and gardening into nail-biting entertainment. If you enjoy watching someone solve a daunting problem with a pencil and whatever happens to be in the cupboard, start here."
+  },
+  {
+    "title": "Grit",
+    "writer": "Angela Duckworth",
+    "isbn": "9781501111105",
+    "category": "Personal Development",
+    "price": "10.99",
+    "stock": 26,
+    "cover_url": "https://covers.openlibrary.org/b/id/15169731-L.jpg?default=false",
+    "description": "Angela Duckworth interviews cadets, teachers and competitors in spelling contests to explore what keeps people practising over many years. She distinguishes an enduring interest from the initial excitement of a new goal. Readers weighing a demanding commitment will find useful questions about practice, purpose and the support available along the way."
+  },
+  {
+    "title": "Good Omens",
+    "writer": "Terry Pratchett, Neil Gaiman",
+    "isbn": "9780060853983",
+    "category": "Fantasy",
+    "price": "10.99",
+    "stock": 18,
+    "cover_url": "https://covers.openlibrary.org/b/id/10482245-L.jpg?default=false",
+    "description": "An angel who loves rare books and a demon with excellent taste in cars have grown rather fond of Earth. With the apocalypse approaching, they must find a very important child who seems to have been misplaced. Expect argumentative footnotes, fallible prophecies and a distinctly British affection for the absurdities of everyday life."
+  },
+  {
+    "title": "Wuthering Heights",
+    "writer": "Emily Brontë",
+    "isbn": "9780141439556",
+    "category": "Classics",
+    "price": "6.99",
+    "stock": 44,
+    "cover_url": "https://covers.openlibrary.org/b/id/15274508-L.jpg?default=false",
+    "description": "A tenant seeking quiet on the Yorkshire moors encounters an extraordinarily hostile household and asks his housekeeper to explain. Her story reaches back to the childhood bond between Catherine and Heathcliff and follows its consequences through two families. Stormy landscapes and competing narrators make this a haunting study of attachment and revenge."
+  },
+  {
+    "title": "Start with Why",
+    "writer": "Simon Sinek",
+    "isbn": "9781591846444",
+    "category": "Business",
+    "price": "14.99",
+    "stock": 36,
+    "cover_url": "https://covers.openlibrary.org/b/id/15213359-L.jpg?default=false",
+    "description": "Simon Sinek looks at leaders and organisations that inspire unusually strong loyalty. He argues that explaining a shared purpose can change the way people hear a proposal, buy a product or decide to join a team. Familiar business stories give readers a way to reconsider how they introduce their own work to others."
+  },
+  {
+    "title": "Automate the Boring Stuff with Python",
+    "writer": "Al Sweigart",
+    "isbn": "9781593279929",
+    "category": "Programming & Technology",
+    "price": "25.99",
+    "stock": 8,
+    "cover_url": "https://covers.openlibrary.org/b/id/13806465-L.jpg?default=false",
+    "description": "A folder full of badly named files is an excellent reason to learn a little programming. Al Sweigart starts with basic Python and gradually turns repetitive chores involving spreadsheets, documents and web pages into short scripts. The projects are especially inviting for people whose first ambition is to save an afternoon at work."
+  },
+  {
+    "title": "Inferno",
+    "writer": "Dan Brown",
+    "isbn": "9780385537858",
+    "category": "Detective & Thriller",
+    "price": "9.99",
+    "stock": 12,
+    "cover_url": "https://covers.openlibrary.org/b/id/14425656-L.jpg?default=false",
+    "description": "Robert Langdon wakes in a Florence hospital with a head wound and a troubling gap in his memory. An image linked to Dante sends him through galleries, gardens and secret passages in search of answers. Short chapters and art historical puzzles make this a fast ride for readers who enjoy a literary treasure hunt."
+  },
+  {
+    "title": "1491",
+    "writer": "Charles C. Mann",
+    "isbn": "9781400032051",
+    "category": "History",
+    "price": "14.99",
+    "stock": 40,
+    "cover_url": "https://covers.openlibrary.org/b/id/744873-L.jpg?default=false",
+    "description": "What did the Americas look like on the eve of European contact? Charles Mann visits archaeological sites and talks with researchers reassessing the extent of cities, farming and landscape management. The disagreements between specialists are part of the appeal for readers who want to see how new evidence changes historical narratives."
+  },
+  {
+    "title": "Man's Search for Meaning",
+    "writer": "Viktor Emil Frankl",
+    "isbn": "9780807014295",
+    "category": "Psychology",
+    "price": "9.99",
+    "stock": 22,
+    "cover_url": "https://covers.openlibrary.org/b/id/8513458-L.jpg?default=false",
+    "description": "Viktor Frankl recounts his experiences as a prisoner in Nazi concentration camps and reflects on the search for meaning under extreme suffering. A second strand introduces the ideas behind his approach to psychotherapy. This is a demanding, deeply personal book for readers drawn to the meeting point of testimony, philosophy and psychology."
+  },
+  {
+    "title": "All the Light We Cannot See",
+    "writer": "Anthony Doerr",
+    "isbn": "9781501173219",
+    "category": "Fiction",
+    "price": "10.99",
+    "stock": 49,
+    "cover_url": "https://covers.openlibrary.org/b/id/15171248-L.jpg?default=false",
+    "description": "A blind French girl explores a miniature city built by her father. A German boy discovers he can bring broken radios to life. In short, interlocking chapters, Anthony Doerr traces their paths towards the walled port of Saint-Malo during the Second World War. Sound, touch and tiny mechanical details give the novel its extraordinary texture."
+  },
+  {
+    "title": "Project Hail Mary",
+    "writer": "Andy Weir",
+    "isbn": "9780593135204",
+    "category": "Science Fiction",
+    "price": "12.99",
+    "stock": 21,
+    "cover_url": "https://covers.openlibrary.org/b/id/12455001-L.jpg?default=false",
+    "description": "A man wakes aboard a spacecraft with two dead companions and no memory of his mission. Measuring his surroundings offers the first clues to where he is and what might have brought him there. Andy Weir builds an ingenious puzzle around the pleasures of running an experiment and discovering something entirely unexpected."
+  },
+  {
+    "title": "The Subtle Art of Not Giving a F*ck",
+    "writer": "Mark Manson",
+    "isbn": "9780062457714",
+    "category": "Personal Development",
+    "price": "11.99",
+    "stock": 0,
+    "cover_url": "https://covers.openlibrary.org/b/id/15262534-L.jpg?default=false",
+    "description": "Mark Manson uses irreverent humour and uncomfortable personal stories to ask which difficulties are actually worth choosing. His essays take aim at constant comparison and the pressure to feel exceptional. The blunt language suits readers who have grown impatient with relentlessly cheerful advice and want to examine the values behind their ambitions."
+  },
+  {
+    "title": "The Night Circus",
+    "writer": "Erin Morgenstern",
+    "isbn": "9780307744432",
+    "category": "Fantasy",
+    "price": "9.99",
+    "stock": 35,
+    "cover_url": "https://covers.openlibrary.org/b/id/8750523-L.jpg?default=false",
+    "description": "Black and white tents appear without warning, opening their gates only after sunset. Visitors wander through gardens made of ice and rooms that seem to defy gravity. Behind the attractions, two young magicians are bound to a contest whose rules remain obscure. A particularly good choice for anyone who likes to linger over a setting."
+  },
+  {
+    "title": "Moby-Dick",
+    "writer": "Herman Melville",
+    "isbn": "9780142437247",
+    "category": "Classics",
+    "price": "11.99",
+    "stock": 2,
+    "cover_url": "https://covers.openlibrary.org/b/id/15339710-L.jpg?default=false",
+    "description": "Ishmael signs aboard a whaling ship whose captain has a private purpose for the voyage. The pursuit of a white whale shares space with accounts of rope, oil, anatomy and life among a remarkably diverse crew. Melville's restless curiosity rewards readers willing to follow him on long and often very funny detours."
+  },
+  {
+    "title": "The Intelligent Investor",
+    "writer": "Benjamin Graham",
+    "isbn": "9780060555665",
+    "category": "Business",
+    "price": "21.99",
+    "stock": 7,
+    "cover_url": "https://covers.openlibrary.org/b/id/15088192-L.jpg?default=false",
+    "description": "Benjamin Graham invites investors to imagine the stock market as a business partner who offers a different price every day. From that memorable image he develops an approach to valuation, uncertainty and a margin of safety. Patient readers will appreciate the emphasis on independent judgement and the emotional demands of long-term investing."
+  },
+  {
+    "title": "Design Patterns",
+    "writer": "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides",
+    "isbn": "9780201633610",
+    "category": "Programming & Technology",
+    "price": "39.99",
+    "stock": 1,
+    "cover_url": "https://covers.openlibrary.org/b/id/10827044-L.jpg?default=false",
+    "description": "Four authors catalogue recurring problems in object-oriented design and show how familiar arrangements of classes can solve them. Each pattern comes with its motivation, consequences and connections to other patterns. Readers comfortable with objects will get the most from comparing the alternatives against a piece of code they already maintain."
+  },
+  {
+    "title": "The Silence of the Lambs",
+    "writer": "Thomas Harris",
+    "isbn": "9780312924584",
+    "category": "Detective & Thriller",
+    "price": "9.99",
+    "stock": 29,
+    "cover_url": "https://covers.openlibrary.org/b/id/8580480-L.jpg?default=false",
+    "description": "FBI trainee Clarice Starling is sent to interview an imprisoned psychiatrist whose insight into violent behaviour comes at a steep personal price. Another investigation gives their exchanges mounting urgency. Thomas Harris builds much of the suspense through conversation, as two observant people listen for the smallest weakness in each other's choice of words."
+  },
+  {
+    "title": "A People’s History of the United States",
+    "writer": "Howard Zinn",
+    "isbn": "9780060838652",
+    "category": "History",
+    "price": "17.99",
+    "stock": 11,
+    "cover_url": "https://covers.openlibrary.org/b/id/10592851-L.jpg?default=false",
+    "description": "Howard Zinn retells United States history from the perspectives of people often pushed to the edges of accounts centred on presidents and wars. Workers, Indigenous communities and organisers speak through letters, speeches and testimony. The author's openly political interpretation makes a provocative companion to more conventional surveys of American history."
+  },
+  {
+    "title": "Outliers",
+    "writer": "Malcolm Gladwell",
+    "isbn": "9780316017930",
+    "category": "Psychology",
+    "price": "10.99",
+    "stock": 39,
+    "cover_url": "https://covers.openlibrary.org/b/id/7342494-L.jpg?default=false",
+    "description": "Why do so many elite Canadian hockey players have birthdays early in the year? Malcolm Gladwell follows small advantages that accumulate over time, from school selection rules to early access to computers. His profiles invite readers to look beyond individual talent and ask what kinds of opportunity made a remarkable career possible."
+  },
+  {
+    "title": "The Grapes of Wrath",
+    "writer": "John Steinbeck",
+    "isbn": "9780143039433",
+    "category": "Fiction",
+    "price": "12.99",
+    "stock": 0,
+    "cover_url": "https://covers.openlibrary.org/b/id/111512-L.jpg?default=false",
+    "description": "The Joads load their belongings onto a battered truck and head west from Oklahoma, drawn by promises of work in California. Along the road other families carry the same handbills. Steinbeck alternates their intimate struggles with a wider portrait of migration, asking what people owe one another when even a day's wages are uncertain."
+  },
+  {
+    "title": "The Three-Body Problem",
+    "writer": "Cixin Liu",
+    "isbn": "9780765382030",
+    "category": "Science Fiction",
+    "price": "11.99",
+    "stock": 38,
+    "cover_url": "https://covers.openlibrary.org/b/id/15282926-L.jpg?default=false",
+    "description": "During China's Cultural Revolution, a scientist takes a post at a remote research facility. Decades later, a strange computer game challenges players to predict the movements of three suns. The connection between these mysteries leads into a first-contact story that invites readers to think on a scale far beyond a single human lifetime."
+  },
+  {
+    "title": "Essentialism",
+    "writer": "Greg McKeown",
+    "isbn": "9780804137386",
+    "category": "Personal Development",
+    "price": "12.99",
+    "stock": 14,
+    "cover_url": "https://covers.openlibrary.org/b/id/7285986-L.jpg?default=false",
+    "description": "A calendar can fill up with perfectly reasonable requests until there is no time left for the work that matters most. Greg McKeown offers ways to evaluate opportunities, negotiate commitments and leave a little room for surprises. Especially useful for people who find it easier to begin a project than to decline one."
+  },
+  {
+    "title": "Howl's Moving Castle",
+    "writer": "Diana Wynne Jones",
+    "isbn": "9780061478789",
+    "category": "Fantasy",
+    "price": "7.99",
+    "stock": 6,
+    "cover_url": "https://covers.openlibrary.org/b/id/9351211-L.jpg?default=false",
+    "description": "Sophie Hatter expects a quiet future trimming hats until a witch turns her into an old woman. Suddenly free to speak her mind, she takes a housekeeping job in a wandering castle. A temperamental fire demon and a spectacularly vain wizard prove worthy opponents for one of fantasy's most practical heroines."
+  },
+  {
+    "title": "The Picture of Dorian Gray",
+    "writer": "Oscar Wilde",
+    "isbn": "9780141439570",
+    "category": "Classics",
+    "price": "7.99",
+    "stock": 32,
+    "cover_url": "https://covers.openlibrary.org/b/id/15259210-L.jpg?default=false",
+    "description": "A young man's portrait captures a beauty he wishes could last forever. Encouraged by the dazzling conversation of Lord Henry, Dorian begins to treat his own life as a work of art. Oscar Wilde lets elegant drawing-room jokes rub against Gothic horror in a novel about influence and the things a handsome face can hide."
+  },
+  {
+    "title": "The Hard Thing About Hard Things",
+    "writer": "Ben Horowitz",
+    "isbn": "9780062273208",
+    "category": "Business",
+    "price": "18.99",
+    "stock": 2,
+    "cover_url": "https://covers.openlibrary.org/b/id/15051998-L.jpg?default=false",
+    "description": "What do you tell a team when cash is running out and nobody has a convincing plan? Ben Horowitz revisits difficult moments from his career running technology companies. His candid accounts of layoffs, hiring mistakes and strained friendships offer new managers a rare look at decisions that still hurt after the meeting ends."
+  },
+  {
+    "title": "The Mythical Man-Month",
+    "writer": "Frederick P. Brooks Jr.",
+    "isbn": "9780201835953",
+    "category": "Programming & Technology",
+    "price": "24.99",
+    "stock": 42,
+    "cover_url": "https://covers.openlibrary.org/b/id/10653425-L.jpg?default=false",
+    "description": "Why might adding programmers push a late project further behind schedule? Frederick Brooks draws on his work at IBM to examine communication costs, estimation and the struggle to keep a large design coherent. The machines belong to another era, yet many of the meetings will feel familiar to today's software teams."
+  },
+  {
+    "title": "The Da Vinci Code",
+    "writer": "Dan Brown",
+    "isbn": "9780385504201",
+    "category": "Detective & Thriller",
+    "price": "7.99",
+    "stock": 46,
+    "cover_url": "https://covers.openlibrary.org/b/id/15207728-L.jpg?default=false",
+    "description": "A killing inside the Louvre leaves a series of puzzling signs for a symbologist and a French cryptologist to decipher. Their search moves from paintings to architecture and into a fictional conspiracy stretching back centuries. Armchair codebreakers can try their hand at the clues before the next short chapter changes the question."
+  },
+  {
+    "title": "Killers of the Flower Moon",
+    "writer": "David Grann",
+    "isbn": "9780307742483",
+    "category": "History",
+    "price": "11.99",
+    "stock": 28,
+    "cover_url": "https://covers.openlibrary.org/b/id/8755909-L.jpg?default=false",
+    "description": "Oil wealth brought extraordinary fortunes to members of the Osage Nation in Oklahoma. Then, in the 1920s, a series of suspicious deaths spread fear through the community. David Grann follows families, investigators and archival clues in a work of historical reporting that examines who stood to profit from a system of guardianship."
+  },
+  {
+    "title": "Blink",
+    "writer": "Malcolm Gladwell",
+    "isbn": "9780316010665",
+    "category": "Psychology",
+    "price": "10.99",
+    "stock": 10,
+    "cover_url": "https://covers.openlibrary.org/b/id/6291252-L.jpg?default=false",
+    "description": "An art expert feels uneasy about a statue before finding words for what looks wrong. Elsewhere, a snap judgement goes badly astray. Malcolm Gladwell brings these moments together to explore the information hidden in first impressions and the biases that accompany them. A brisk read for anyone fascinated by professional intuition."
+  },
+  {
+    "title": "The Seven Husbands of Evelyn Hugo",
+    "writer": "Taylor Jenkins Reid",
+    "isbn": "9781501161933",
+    "category": "Fiction",
+    "price": "9.99",
+    "stock": 37,
+    "cover_url": "https://covers.openlibrary.org/b/id/15255141-L.jpg?default=false",
+    "description": "Why would a reclusive screen legend choose an obscure journalist to write her life story? Monique Grant accepts the assignment and settles in to hear about Evelyn Hugo's seven marriages. Behind the carefully staged glamour of old Hollywood lies a much more private account of ambition, friendship and the cost of controlling a public image."
+  },
+  {
+    "title": "Brave New World",
+    "writer": "Aldous Huxley",
+    "isbn": "9780060850524",
+    "category": "Science Fiction",
+    "price": "9.99",
+    "stock": 9,
+    "cover_url": "https://covers.openlibrary.org/b/id/12992919-L.jpg?default=false",
+    "description": "In the World State, children are conditioned for their future occupations and a dose of pleasure is always within reach. A visit beyond its borders brings two ideas of happiness into collision. Huxley's sharp social satire has particular bite for readers wondering how much freedom they would trade for a comfortable life."
+  },
+  {
+    "title": "Getting Things Done",
+    "writer": "David Allen",
+    "isbn": "9780143126560",
+    "category": "Personal Development",
+    "price": "14.99",
+    "stock": 31,
+    "cover_url": "https://covers.openlibrary.org/b/id/7892515-L.jpg?default=false",
+    "description": "David Allen proposes a place outside your head for every unfinished commitment, from a loose idea to a complicated project. He walks through collecting reminders, deciding the next physical action and reviewing the system regularly. Readers juggling several roles can try the method with a simple notebook and a few quiet hours."
+  },
+  {
+    "title": "A Game of Thrones",
+    "writer": "George R. R. Martin",
+    "isbn": "9780553573404",
+    "category": "Fantasy",
+    "price": "12.99",
+    "stock": 23,
+    "cover_url": "https://covers.openlibrary.org/b/id/15126257-L.jpg?default=false",
+    "description": "The king rides north to offer Eddard Stark a powerful position at court. Accepting will divide his family just as rumours of danger begin to drift south from the Wall. Shifting viewpoints let readers see how a decision that seems honourable in one household can look like outright treason in another."
+  },
+  {
+    "title": "The Count of Monte Cristo",
+    "writer": "Alexandre Dumas",
+    "isbn": "9780140449266",
+    "category": "Classics",
+    "price": "13.99",
+    "stock": 49,
+    "cover_url": "https://covers.openlibrary.org/b/id/14564134-L.jpg?default=false",
+    "description": "On the brink of marriage and promotion, sailor Edmond Dantès is accused of treason and taken to an island prison. An unexpected teacher offers a new way to imagine the future. Alexandre Dumas builds a magnificent adventure from hidden identities, buried wealth and the intricate social machinery of revenge in Paris."
+  },
+  {
+    "title": "Freakonomics",
+    "writer": "Steven D. Levitt, Stephen J. Dubner",
+    "isbn": "9780060731335",
+    "category": "Business",
+    "price": "11.99",
+    "stock": 41,
+    "cover_url": "https://covers.openlibrary.org/b/id/7352393-L.jpg?default=false",
+    "description": "What could schoolteachers and sumo wrestlers possibly have in common? An economist and a journalist follow patterns in unusual sets of data to investigate incentives, cheating and conventional wisdom. Their lively essays suit readers who like a good detective story and enjoy asking how much a set of numbers can really explain."
+  },
+  {
+    "title": "Grokking Algorithms",
+    "writer": "Aditya Y. Bhargava",
+    "isbn": "9781617292231",
+    "category": "Programming & Technology",
+    "price": "28.99",
+    "stock": 13,
+    "cover_url": "https://covers.openlibrary.org/b/id/15239913-L.jpg?default=false",
+    "description": "Hand-drawn diagrams trace searches, sorts and routes through networks one step at a time. Aditya Bhargava starts with binary search and builds towards ideas such as recursion and dynamic programming. Short exercises and approachable examples make this a friendly companion for a programmer meeting algorithm analysis for the first time."
+  },
+  {
+    "title": "Murder on the Orient Express",
+    "writer": "Agatha Christie",
+    "isbn": "9780062693662",
+    "category": "Detective & Thriller",
+    "price": "8.99",
+    "stock": 17,
+    "cover_url": "https://covers.openlibrary.org/b/id/10490322-L.jpg?default=false",
+    "description": "A snowdrift brings a luxury train to a halt, and one passenger is found dead behind a locked door. With the next station out of reach, Hercule Poirot has time to examine every alibi. The pleasure lies in watching a timetable, a handkerchief and a collection of seemingly impeccable stories acquire new significance."
+  },
+  {
+    "title": "The Diary of a Young Girl",
+    "writer": "Anne Frank",
+    "isbn": "9780553296983",
+    "category": "History",
+    "price": "9.99",
+    "stock": 45,
+    "cover_url": "https://covers.openlibrary.org/b/id/8583953-L.jpg?default=false",
+    "description": "In hiding with her family in occupied Amsterdam, Anne Frank writes about arguments, books, frightening noises and her determination to become a writer. The daily detail of life in cramped rooms sits alongside remarkably searching reflections on growing up. Her diary gives young readers a direct encounter with an individual voice from the Holocaust."
+  },
+  {
+    "title": "The Body Keeps the Score",
+    "writer": "Bessel van der Kolk",
+    "isbn": "9780143127741",
+    "category": "Psychology",
+    "price": "16.99",
+    "stock": 27,
+    "cover_url": "https://covers.openlibrary.org/b/id/14849962-L.jpg?default=false",
+    "description": "Drawing on decades of clinical work, Bessel van der Kolk describes how traumatic experiences can affect memory, relationships and physical sensations long after danger has passed. He considers several approaches to recovery through research and individual stories. Readers interested in the history of trauma care should be prepared for frank accounts of distressing events."
+  }
+]

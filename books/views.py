@@ -43,7 +43,7 @@ class BookListView(ActionLogMixin, InStockOnlyMixin, ListView):
     model = Book
     template_name = "books/book_list.html"
     context_object_name = "books"
-    paginate_by = 10
+    paginate_by = 12
 
     def get_queryset(self):
         """Возвращает книги с учётом выбранной категории."""
@@ -56,7 +56,9 @@ class BookListView(ActionLogMixin, InStockOnlyMixin, ListView):
         search = self.request.GET.get("search", "").strip()
         if search:
             queryset = queryset.filter(
-                Q(title__icontains=search) | Q(author__username__icontains=search)
+                Q(title__icontains=search)
+                | Q(writer__icontains=search)
+                | Q(writer="", author__username__icontains=search)
             )
 
         return queryset.order_by("pk")
@@ -86,6 +88,9 @@ class BookDetailView(ActionLogMixin, DetailView):
                 .select_related("author", "category")
                 .only(
                     "title",
+                    "writer",
+                    "isbn",
+                    "cover_url",
                     "author__username",
                     "price",
                     "description",

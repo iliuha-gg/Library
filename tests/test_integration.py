@@ -1,10 +1,13 @@
 """Интеграционные проверки каталога, авторизации и фоновых задач."""
 
+from collections import Counter
 from datetime import timedelta
+from decimal import Decimal
 from unittest.mock import patch
 
 import pytest
 from django.contrib.auth.models import Group
+from django.core.management import call_command, CommandError
 from django.contrib.sessions.models import Session
 from django.core.cache import cache
 from django.db import DatabaseError
@@ -12,7 +15,8 @@ from django.test import Client
 from django.utils import timezone
 from redis.exceptions import RedisError
 
-from books.models import Book
+from accounts.models import CustomUser
+from books.models import Book, Category
 from orders.tasks import clear_sessions, sales_report
 
 
@@ -282,12 +286,86 @@ def test_demo_maintenance(client, settings, order, book):
 
 
 def test_demo_seed_once(db):
-    from django.core.management import call_command
-
     call_command("seed_books", "--if-empty")
-    assert Book.objects.count() == 15
+    assert Book.objects.count() == 100
     book = Book.objects.first()
     book.title = "Revised"
     book.save()
     call_command("seed_books", "--if-empty")
-    assert Book.objects.count() == 15
+    assert Book.objects.count() == 100
+    assert Book.objects.get(pk=book.pk).title == "Revised"
+    assert not book.author.is_active and not book.author.has_usable_password()
+    call_command("seed_categories")
+    assert Category.objects.count() == 10
+    books = list(Book.objects.all())
+    assert set(Counter(b.category_id for b in books).values()) == {10}
+    assert (
+        len({b.description for b in books}) == len({b.cover_url for b in books}) == 100
+    )
+    assert any(b.stock == 0 for b in books) and any(0 < b.stock <= 3 for b in books)
+    for entry in books:
+        entry.full_clean()
+        assert entry.writer and entry.isbn and entry.cover_url
+        assert 50 <= len(entry.description.split()) <= 100
+
+
+@pytest.mark.parametrize("paid", [True, False])
+def test_seed_keeps_order_and_stock(book, order, paid):
+    book.isbn = "9780525559474"
+    book.stock = 1
+    book.save()
+    order.paid = paid
+    order.stock_reserved = not paid
+    order.save()
+    book.author.is_superuser = True
+    book.author.save()
+    users = list(CustomUser.objects.order_by("pk").values())
+    call_command("seed_books")
+    call_command("seed_books")
+    assert Book.objects.count() == 100
+    assert list(CustomUser.objects.order_by("pk").values()) == users
+    assert Book.objects.filter(
+        pk=book.pk, stock=1, price=Decimal("12.34"), title=book.title
+    ).exists()
+    order.refresh_from_db()
+    assert order.paid == paid and order.stock_reserved != paid
+    assert order.items.get().book == book and order.get_total_cost() == Decimal("24.68")
+
+
+def test_seed_keeps_legacy_title(book):
+    book.title = "dune"
+    book.save()
+    call_command("seed_books")
+    assert Book.objects.count() == 100
+    assert Book.objects.get(title__iexact="Dune").pk == book.pk
+
+
+def test_seed_rejects_occupied_username(reader):
+    reader.username = "demo_user"
+    reader.save()
+    with pytest.raises(CommandError):
+        call_command("seed_books")
+    assert not Book.objects.exists() and not Category.objects.exists()
+
+
+def test_writer_search(client, book):
+    book.writer = "Ursula K. Le Guin"
+    book.save()
+    query = {"search": "le guin"}
+    page = client.get("/books/", query).content.decode()
+    assert book.writer in page and book.author.username not in page
+    detail = client.get(f"/books/{book.pk}/").content.decode()
+    assert book.writer in detail and "Cover unavailable" in detail
+    row = client.get("/api/books/", query).json()["results"][0]
+    assert row["author"] == row["writer"] == book.writer
+    owner_search = client.get("/api/books/", {"search": book.author.username})
+    assert owner_search.json()["count"] == 0
+
+
+def test_card_cart_csrf(client, book):
+    client.get("/books/")
+    guest = Client(enforce_csrf_checks=True)
+    page = guest.get("/books/").content.decode()
+    token = page.split('csrfmiddlewaretoken" value="')[-1].split('"')[0]
+    result = guest.post(f"/cart/add/{book.pk}/", {"csrfmiddlewaretoken": token})
+    assert result.status_code == 302 and str(book.pk) in guest.session["cart"]

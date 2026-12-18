@@ -1,0 +1,13 @@
+{% load i18n %}
+<div class="bg-body-tertiary d-flex align-items-center justify-content-center p-3"
+     style="height: {% if large %}clamp(340px, 42vw, 500px){% else %}248px{% endif %}">
+    {% if book.cover_url %}
+        <img src="{{ book.cover_url }}" alt="{{ book.title }}"
+             class="h-100 mw-100 object-fit-contain shadow-sm rounded-1"
+             {% if not large %}loading="lazy"{% endif %} referrerpolicy="no-referrer"
+             onerror="this.hidden=true; this.nextElementSibling.hidden=false">
+    {% endif %}
+    <span class="text-secondary" {% if book.cover_url %}hidden{% endif %}>
+        {% trans "Cover unavailable" %}
+    </span>
+</div>

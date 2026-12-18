@@ -1,6 +1,6 @@
 from decimal import Decimal
 
-from django.core.validators import MinValueValidator
+from django.core.validators import MinValueValidator, RegexValidator
 from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
@@ -27,6 +27,25 @@ class Book(models.Model):
     """Модель книги в магазине."""
 
     title = models.CharField(_("Title"), max_length=100)
+    writer = models.CharField(_("Writer"), max_length=150, blank=True)
+    isbn = models.CharField(
+        "ISBN",
+        max_length=13,
+        blank=True,
+        null=True,
+        unique=True,
+        validators=[RegexValidator(r"^97[89][0-9]{10}$", _("Enter a 13-digit ISBN."))],
+    )
+    cover_url = models.URLField(
+        _("Cover URL"),
+        blank=True,
+        validators=[
+            RegexValidator(
+                r"^https://covers\.openlibrary\.org/b/id/[0-9]+-[SML]\.jpg(\?default=false)?$",
+                _("Use an Open Library cover URL."),
+            )
+        ],
+    )
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name=_("Author"),
@@ -53,6 +72,11 @@ class Book(models.Model):
 
         verbose_name = _("Book")
         verbose_name_plural = _("Books")
+
+    @property
+    def display_author(self):
+        """Для старых записей показывает имя владельца."""
+        return self.writer or self.author.username
 
     def __str__(self) -> str:
         """Возвращает название книги."""

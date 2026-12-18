@@ -1,73 +1,64 @@
-import random
+from decimal import Decimal
 
 from django.contrib.auth import get_user_model
-from django.core.management.base import BaseCommand
+from django.contrib.auth.hashers import make_password
+from django.core.management.base import BaseCommand, CommandError
+from django.db import transaction
 
-from books.models import Book, Category
+from books.models import Book
 
-User = get_user_model()
+from .seed_categories import load_catalogue, seed_categories
+
+
+def catalogue_owner():
+    """Использует администратора или служебную запись без доступа к сайту."""
+    users = get_user_model().objects
+    admin = users.filter(is_active=True, is_superuser=True).first()
+    if admin:
+        return admin
+    owner, _ = users.get_or_create(
+        username="demo_user",
+        defaults={"is_active": False, "password": make_password(None)},
+    )
+    if owner.is_active or owner.has_usable_password():
+        raise CommandError("Имя demo_user занято. Сначала создайте администратора.")
+    return owner
 
 
 class Command(BaseCommand):
-    """Заполняет базу тестовыми категориями и книгами."""
+    """Добавляет демонстрационные книги."""
 
-    help = "Создаёт тестовые категории и книги."
+    help = "Добавляет недостающие книги по ISBN, сохраняя цены и остатки."
 
     def add_arguments(self, parser):
         """Разрешает заполнить только пустой каталог."""
         parser.add_argument("--if-empty", action="store_true")
 
+    @transaction.atomic
     def handle(self, *args, **options):
-        """Создаёт тестовые данные для книжного магазина."""
+        """Сохраняет книги без изменения существующих записей."""
         if options["if_empty"] and Book.objects.exists():
             return
-        user, _ = User.objects.get_or_create(username="demo_user")
 
-        categories_data = [
-            ("Fantasy", "fantasy"),
-            ("Science", "science"),
-            ("History", "history"),
-            ("Programming", "programming"),
-            ("Business", "business"),
-        ]
-
-        categories = []
-
-        for name, slug in categories_data:
-            category, _ = Category.objects.get_or_create(
-                slug=slug,
-                defaults={"name": name},
+        books = load_catalogue()
+        categories, count = seed_categories(books)
+        owner = catalogue_owner()
+        legacy_titles = {
+            title.casefold()
+            for title in Book.objects.filter(isbn__isnull=True).values_list(
+                "title", flat=True
             )
-            categories.append(category)
-
-        titles = [
-            "Python Fundamentals",
-            "Django in Practice",
-            "Artificial Intelligence Basics",
-            "The Lost Kingdom",
-            "History of Europe",
-            "Modern Business",
-            "Machine Learning Guide",
-            "Fantasy World",
-            "Web Development",
-            "Data Science Essentials",
-            "Deep Learning",
-            "Clean Python",
-            "Algorithms and Data Structures",
-            "Future Technologies",
-            "Software Engineering",
-        ]
-
-        for title in titles:
-            Book.objects.get_or_create(
-                title=title,
-                defaults={
-                    "author": user,
-                    "price": random.randint(10, 150),
-                    "description": f"Описание книги {title}.",
-                    "stock": random.randint(0, 20),
-                    "category": random.choice(categories),
-                },
+        }
+        added = 0
+        for book in books:
+            if book["title"].casefold() in legacy_titles:
+                continue
+            book["category"] = categories[book["category"]]
+            book["price"] = Decimal(book["price"])
+            _, created = Book.objects.get_or_create(
+                isbn=book.pop("isbn"), defaults={**book, "author": owner}
             )
-
-        self.stdout.write(self.style.SUCCESS("База данных успешно заполнена."))
+            added += created
+        self.stdout.write(
+            self.style.SUCCESS(f"Создано категорий: {count}, книг: {added}")
+        )

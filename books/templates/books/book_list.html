@@ -2,90 +2,79 @@
 {% load i18n cache %}
 {% block title %}{% trans "Books" %}{% endblock %}
 
-
-
 {% block content %}
+<h1 class="mb-3">{% trans "Books" %}</h1>
 
-<h1>{% trans "Books" %}</h1>
-
-<form method="get" class="mb-3">
-    <input type="search" name="search" class="form-control mb-2"
-           value="{{ request.GET.search }}" placeholder="{% trans 'Search by title or author' %}"
-           aria-label="{% trans 'Search by title or author' %}">
-    <select name="category" class="form-select mb-2">
-        <option value="">{% trans "All categories" %}</option>
-
-        {% for category in categories %}
-            <option value="{{ category.slug }}" {% if request.GET.category == category.slug %}selected{% endif %}>
-                {{ category.name }}
-            </option>
-        {% endfor %}
-    </select>
-
-    <button type="submit" class="btn btn-primary">
-        {% trans "Filter" %}
-    </button>
+<form method="get" class="row g-2 mb-4">
+    <div class="col-md">
+        <input type="search" name="search" class="form-control"
+               value="{{ request.GET.search }}" placeholder="{% trans 'Search by title or author' %}"
+               aria-label="{% trans 'Search by title or author' %}">
+    </div>
+    <div class="col col-md-4">
+        <select name="category" class="form-select" aria-label="{% trans 'Category' %}">
+            <option value="">{% trans "All categories" %}</option>
+            {% for category in categories %}
+                <option value="{{ category.slug }}" {% if request.GET.category == category.slug %}selected{% endif %}>
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary px-4">{% trans "Filter" %}</button>
+    </div>
 </form>
 
-{% for book in books %}
-
-    {% cache 300 book_card catalogue_version book.pk current_language %}
-    <div class="card mb-3">
-        <div class="card-body">
-
-            <h5>{{ book.title }}</h5>
-
-            <p>{% trans "Author" %}: {{ book.author }}</p>
-            <p>{% trans "Price" %}: £{{ book.price }}</p>
-            <p>{% trans "Category" %}: {{ book.category.name }}</p>
-            <p>{% trans "Stock" %}: {{ book.stock }}</p>
-
-            <a
-                href="{% url 'book_detail' book.pk %}"
-                class="btn btn-primary"
-            >
-                {% trans "Details" %}
-            </a>
-
+<div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3 mb-4">
+    {% for book in books %}
+        <div class="col">
+            <article class="card h-100 overflow-hidden shadow-sm">
+                {% cache 300 book_card catalogue_version book.pk current_language %}
+                    <a href="{% url 'book_detail' book.pk %}" class="text-decoration-none" aria-label="{{ book.title }}">
+                        {% include "books/cover.html" %}
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <span class="text-primary small mb-1">{{ book.category.name }}</span>
+                        <h2 class="h5 mb-1">{{ book.title }}</h2>
+                        <p class="text-body-secondary">{{ book.display_author }}</p>
+                        <div class="d-flex align-items-center justify-content-between flex-wrap mt-auto">
+                            <strong class="fs-5"><span class="visually-hidden">{% trans "Price" %}</span> £{{ book.price }}</strong>
+                            <span class="small text-success">{% trans "Stock" %}: {{ book.stock }}</span>
+                        </div>
+                    </div>
+                {% endcache %}
+                <div class="d-flex gap-2 px-3 pb-3">
+                    <a href="{% url 'book_detail' book.pk %}" class="btn btn-sm btn-outline-primary">
+                        {% trans "Details" %}
+                    </a>
+                    <form method="post" action="{% url 'cart_add' book.pk %}" class="flex-fill">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-success w-100 h-100">{% trans "Add to Cart" %}</button>
+                    </form>
+                </div>
+            </article>
         </div>
-    </div>
-
-    {% endcache %}
-{% empty %}
-
-    <p>{% trans "No books found." %}</p>
-
-{% endfor %}
-
+    {% empty %}
+        <p>{% trans "No books found." %}</p>
+    {% endfor %}
+</div>
 
 {% if is_paginated %}
-
-    <div class="mt-3">
-
+    <nav class="d-flex align-items-center justify-content-center gap-3 mb-4">
         {% if page_obj.has_previous %}
-            <a
-                href="{% querystring page=page_obj.previous_page_number %}"
-                class="btn btn-secondary"
-            >
+            <a href="{% querystring page=page_obj.previous_page_number %}" class="btn btn-outline-secondary">
                 {% trans "Previous" %}
             </a>
         {% endif %}
-
         <span>
             {% blocktrans with number=page_obj.number total=page_obj.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktrans %}
         </span>
-
         {% if page_obj.has_next %}
-            <a
-                href="{% querystring page=page_obj.next_page_number %}"
-                class="btn btn-secondary"
-            >
+            <a href="{% querystring page=page_obj.next_page_number %}" class="btn btn-outline-secondary">
                 {% trans "Next" %}
             </a>
         {% endif %}
-
-    </div>
-
+    </nav>
 {% endif %}
-
 {% endblock %}

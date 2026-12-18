@@ -20,7 +20,11 @@ class BookSerializer(serializers.ModelSerializer):
     category_id = serializers.PrimaryKeyRelatedField(
         source="category", queryset=Category.objects.all(), write_only=True
     )
-    author = serializers.CharField(source="author.username", read_only=True)
+    author = serializers.CharField(source="display_author", read_only=True)
+
+    def validate_isbn(self, value):
+        """Разрешает несколько книг без ISBN."""
+        return value or None
 
     class Meta:
         model = Book
@@ -28,6 +32,9 @@ class BookSerializer(serializers.ModelSerializer):
             "id",
             "title",
             "author",
+            "writer",
+            "isbn",
+            "cover_url",
             "category",
             "category_id",
             "price",

@@ -4,55 +4,44 @@
 {% block title %}{{ book.title }}{% endblock %}
 
 {% block content %}
-
-<h1>{{ book.title }}</h1>
-
-<p>{% trans "Author" %}: {{ book.author }}</p>
-<p>{% trans "Category" %}: {{ book.category.name }}</p>
-<p>{% trans "Price" %}: £{{ book.price }}</p>
-<p>{% trans "Stock" %}: {{ book.stock }}</p>
-<p>{% trans "Description" %}: {{ book.description }}</p>
-
-{% if book.stock > 0 %}
-
-    <form
-        method="post"
-        action="{% url 'cart_add' book.pk %}"
-        class="d-inline"
-    >
-        {% csrf_token %}
-
-        <button type="submit" class="btn btn-success">
-            {% trans "Add to Cart" %}
-        </button>
-    </form>
-
-{% else %}
-
-    <p class="text-danger">{% trans "Out of stock" %}</p>
-
-{% endif %}
-
-<a href="{% url 'book_list' %}" class="btn btn-secondary">
-    {% trans "Back" %}
-</a>
-
-{% if user.pk == book.author_id or user.is_superuser %}
-
-    <a
-        href="{% url 'book_update' book.pk %}"
-        class="btn btn-warning"
-    >
-        {% trans "Edit" %}
-    </a>
-
-    <a
-        href="{% url 'book_delete' book.pk %}"
-        class="btn btn-danger"
-    >
-        {% trans "Delete" %}
-    </a>
-
-{% endif %}
-
+<article class="row g-4 my-2">
+    <div class="col-md-5">
+        <div class="rounded overflow-hidden">
+            {% include "books/cover.html" with large=True %}
+        </div>
+    </div>
+    <div class="col-md-7 col-xl-6">
+        <p class="text-primary mb-2">{{ book.category.name }}</p>
+        <h1>{{ book.title }}</h1>
+        <p class="fs-5 text-body-secondary">{{ book.display_author }}</p>
+        <p class="lh-lg">{{ book.description }}</p>
+        {% if book.isbn %}
+            <p class="small text-body-secondary">
+                ISBN {{ book.isbn }}
+                <a class="ms-2" href="https://openlibrary.org/isbn/{{ book.isbn }}">Open Library</a>
+            </p>
+        {% endif %}
+        <div class="border-top py-3 d-flex align-items-center gap-3">
+            <strong class="fs-3">£{{ book.price }}</strong>
+            {% if book.stock %}
+                <span class="text-success">{% trans "Stock" %}: {{ book.stock }}</span>
+            {% else %}
+                <span class="text-danger">{% trans "Out of stock" %}</span>
+            {% endif %}
+        </div>
+        <div class="d-flex gap-2 flex-wrap mb-4">
+            {% if book.stock %}
+                <form method="post" action="{% url 'cart_add' book.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success px-4">{% trans "Add to Cart" %}</button>
+                </form>
+            {% endif %}
+            <a href="{% url 'book_list' %}" class="btn btn-outline-secondary">{% trans "Back" %}</a>
+            {% if user.pk == book.author_id or user.is_superuser %}
+                <a href="{% url 'book_update' book.pk %}" class="btn btn-warning">{% trans "Edit" %}</a>
+                <a href="{% url 'book_delete' book.pk %}" class="btn btn-danger">{% trans "Delete" %}</a>
+            {% endif %}
+        </div>
+    </div>
+</article>
 {% endblock %}

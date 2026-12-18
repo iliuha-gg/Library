@@ -421,3 +421,18 @@ msgstr "Ваше замовлення отримано."
 
 msgid "Search by title or author"
 msgstr "Пошук за назвою або автором"
+
+msgid "Writer"
+msgstr "Письменник"
+
+msgid "Cover URL"
+msgstr "Посилання на обкладинку"
+
+msgid "Cover unavailable"
+msgstr "Обкладинка недоступна"
+
+msgid "Use an Open Library cover URL."
+msgstr "Вкажіть посилання на обкладинку з Open Library."
+
+msgid "Enter a 13-digit ISBN."
+msgstr "Введіть 13-значний ISBN."
