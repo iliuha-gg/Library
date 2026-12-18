@@ -59,7 +59,7 @@ class BookListView(
                 category__slug=category,
             )
 
-        return queryset
+        return queryset.order_by("pk")
 
     def get_context_data(self, **kwargs):
         """Добавляет категории в контекст шаблона."""
