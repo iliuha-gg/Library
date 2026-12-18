@@ -1,20 +1,13 @@
-
 #!/bin/sh
+set -eu
 
-# Останавливаем скрипт при возникновении ошибки.
-set -e
+if [ "$1" = "gunicorn" ]; then
+    python manage.py migrate --noinput
+    if [ "${FREE_DEMO:-}" = "true" ]; then
+        python manage.py seed_books --if-empty
+    fi
+    python manage.py collectstatic --noinput
+    set -- "$@" --bind "0.0.0.0:${PORT:-8000}"
+fi
 
-echo "Applying database migrations..."
-
-# Применяем миграции Django к PostgreSQL.
-python manage.py migrate --noinput
-
-echo "Collecting static files..."
-
-# Собираем статические файлы Django.
-python manage.py collectstatic --noinput
-
-echo "Starting Django application..."
-
-# Запускаем команду, переданную контейнеру.
 exec "$@"

@@ -1,0 +1,54 @@
+{% extends "books/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Checkout" %}{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Checkout" %}</h1>
+
+{% if cart %}
+
+    <!-- Информация о заказе -->
+    <div class="card mb-3">
+        <div class="card-body">
+
+            <h5>{% trans "Order Summary" %}</h5>
+
+            {% for item in cart %}
+                <p>
+                    {{ item.book.title }}
+                    × {{ item.quantity }}
+                    — £{{ item.total_price }}
+                </p>
+            {% endfor %}
+
+            <h5>{% trans "Total" %}: £{{ cart.get_total_price }}</h5>
+
+        </div>
+    </div>
+
+    <!-- Форма оформления заказа -->
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-success">
+            {% trans "Place Order" %}
+        </button>
+
+        <a href="{% url 'cart_detail' %}" class="btn btn-secondary">
+            {% trans "Back" %}
+        </a>
+
+    </form>
+
+{% else %}
+
+    <p>{% trans "Your cart is empty." %}</p>
+
+{% endif %}
+
+{% endblock %}

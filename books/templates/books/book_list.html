@@ -1,52 +1,59 @@
 {% extends "books/base.html" %}
+{% load i18n cache %}
+{% block title %}{% trans "Books" %}{% endblock %}
 
-{% block title %}Books{% endblock %}
+
 
 {% block content %}
 
-<h1>Books</h1>
+<h1>{% trans "Books" %}</h1>
 
 <form method="get" class="mb-3">
+    <input type="search" name="search" class="form-control mb-2"
+           value="{{ request.GET.search }}" placeholder="{% trans 'Search by title or author' %}"
+           aria-label="{% trans 'Search by title or author' %}">
     <select name="category" class="form-select mb-2">
-        <option value="">All categories</option>
+        <option value="">{% trans "All categories" %}</option>
 
         {% for category in categories %}
-            <option value="{{ category.slug }}">
+            <option value="{{ category.slug }}" {% if request.GET.category == category.slug %}selected{% endif %}>
                 {{ category.name }}
             </option>
         {% endfor %}
     </select>
 
     <button type="submit" class="btn btn-primary">
-        Filter
+        {% trans "Filter" %}
     </button>
 </form>
 
 {% for book in books %}
 
+    {% cache 300 book_card catalogue_version book.pk current_language %}
     <div class="card mb-3">
         <div class="card-body">
 
             <h5>{{ book.title }}</h5>
 
-            <p>Author: {{ book.author }}</p>
-            <p>Price: £{{ book.price }}</p>
-            <p>Category: {{ book.category.name }}</p>
-            <p>Stock: {{ book.stock }}</p>
+            <p>{% trans "Author" %}: {{ book.author }}</p>
+            <p>{% trans "Price" %}: £{{ book.price }}</p>
+            <p>{% trans "Category" %}: {{ book.category.name }}</p>
+            <p>{% trans "Stock" %}: {{ book.stock }}</p>
 
             <a
                 href="{% url 'book_detail' book.pk %}"
                 class="btn btn-primary"
             >
-                Details
+                {% trans "Details" %}
             </a>
 
         </div>
     </div>
 
+    {% endcache %}
 {% empty %}
 
-    <p>No books found.</p>
+    <p>{% trans "No books found." %}</p>
 
 {% endfor %}
 
@@ -57,24 +64,23 @@
 
         {% if page_obj.has_previous %}
             <a
-                href="?page={{ page_obj.previous_page_number }}"
+                href="{% querystring page=page_obj.previous_page_number %}"
                 class="btn btn-secondary"
             >
-                Previous
+                {% trans "Previous" %}
             </a>
         {% endif %}
 
         <span>
-            Page {{ page_obj.number }}
-            of {{ page_obj.paginator.num_pages }}
+            {% blocktrans with number=page_obj.number total=page_obj.paginator.num_pages %}Page {{ number }} of {{ total }}{% endblocktrans %}
         </span>
 
         {% if page_obj.has_next %}
             <a
-                href="?page={{ page_obj.next_page_number }}"
+                href="{% querystring page=page_obj.next_page_number %}"
                 class="btn btn-secondary"
             >
-                Next
+                {% trans "Next" %}
             </a>
         {% endif %}
 

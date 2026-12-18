@@ -1,3 +1,1 @@
-from django.test import TestCase
-
-# Create your tests here.
+"""Проверки учётных записей находятся в tests/test_integration.py."""

@@ -30,13 +30,10 @@ class BookAdmin(admin.ModelAdmin):
     )
 
     # Поля, доступные для фильтрации.
-    list_filter = (
-        "category",
-    )
+    list_filter = ("category",)
 
     # Поля, по которым выполняется поиск.
     search_fields = (
         "title",
-        "author",
+        "author__username",
     )
-

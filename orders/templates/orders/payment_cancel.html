@@ -1,0 +1,22 @@
+{% extends "books/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Payment Cancelled" %}{% endblock %}
+
+{% block content %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <h1 class="text-danger">{% trans "Payment Cancelled" %}</h1>
+
+        <p>{% trans "The payment process was cancelled." %}</p>
+
+        <a href="{% url 'book_list' %}" class="btn btn-secondary">
+            {% trans "Continue Shopping" %}
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

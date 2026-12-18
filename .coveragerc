@@ -1,0 +1,11 @@
+[run]
+source = accounts,books,orders,config
+omit =
+    */migrations/*
+    */tests.py
+    */test_*.py
+
+[report]
+show_missing = true
+precision = 2
+fail_under = 70

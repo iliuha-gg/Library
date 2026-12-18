@@ -1,8 +1,9 @@
 {% extends "books/base.html" %}
+{% load i18n %}
 
 {% block content %}
 
-<h1>Book Form</h1>
+<h1>{% trans "Book Form" %}</h1>
 
 <form method="post">
 
@@ -11,7 +12,7 @@
     {{ form.as_p }}
 
     <button type="submit" class="btn btn-success">
-        Save
+        {% trans "Save" %}
     </button>
 
 </form>

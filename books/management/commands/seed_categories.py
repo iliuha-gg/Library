@@ -31,8 +31,4 @@ class Command(BaseCommand):
             if created:
                 created_count += 1
 
-        self.stdout.write(
-            self.style.SUCCESS(
-                f"Создано категорий: {created_count}"
-            )
-        )
+        self.stdout.write(self.style.SUCCESS(f"Создано категорий: {created_count}"))

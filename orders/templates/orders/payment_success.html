@@ -1,0 +1,23 @@
+{% extends "books/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Payment" %}{% endblock %}
+
+{% block content %}
+
+<div class="card mb-3">
+    <div class="card-body">
+
+        <h1 class="text-success">{% trans "Thank You!" %}</h1>
+
+        <p>{% trans "Your order has been received." %}</p>
+        <p>{% trans "Payment confirmation is pending." %}</p>
+
+        <a href="{% url 'book_list' %}" class="btn btn-primary">
+            {% trans "Continue Shopping" %}
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

@@ -1,12 +1,12 @@
 {% extends "books/base.html" %}
+{% load i18n %}
 
 {% block content %}
 
-<h1>Delete Book</h1>
+<h1>{% trans "Delete Book" %}</h1>
 
 <p>
-    Are you sure you want to delete
-    "{{ book.title }}"?
+    {% blocktrans with title=book.title %}Delete “{{ title }}”?{% endblocktrans %}
 </p>
 
 <form method="post">
@@ -14,14 +14,14 @@
     {% csrf_token %}
 
     <button type="submit" class="btn btn-danger">
-        Delete
+        {% trans "Delete" %}
     </button>
 
     <a
         href="{% url 'book_detail' book.pk %}"
         class="btn btn-secondary"
     >
-        Cancel
+        {% trans "Cancel" %}
     </a>
 
 </form>

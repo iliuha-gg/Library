@@ -5,7 +5,6 @@ from django.core.management.base import BaseCommand
 
 from books.models import Book, Category
 
-
 User = get_user_model()
 
 
@@ -14,8 +13,14 @@ class Command(BaseCommand):
 
     help = "Создаёт тестовые категории и книги."
 
+    def add_arguments(self, parser):
+        """Разрешает заполнить только пустой каталог."""
+        parser.add_argument("--if-empty", action="store_true")
+
     def handle(self, *args, **options):
         """Создаёт тестовые данные для книжного магазина."""
+        if options["if_empty"] and Book.objects.exists():
+            return
         user, _ = User.objects.get_or_create(
             username="demo_user",
         )
@@ -63,16 +68,10 @@ class Command(BaseCommand):
                 defaults={
                     "author": user,
                     "price": random.randint(10, 150),
-                    "description": (
-                        f"Описание книги {title}."
-                    ),
+                    "description": (f"Описание книги {title}."),
                     "stock": random.randint(0, 20),
                     "category": random.choice(categories),
                 },
             )
 
-        self.stdout.write(
-            self.style.SUCCESS(
-                "База данных успешно заполнена."
-            )
-        )
+        self.stdout.write(self.style.SUCCESS("База данных успешно заполнена."))

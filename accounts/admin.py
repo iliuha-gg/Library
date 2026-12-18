@@ -10,4 +10,6 @@ from .models import CustomUser
 class CustomUserAdmin(UserAdmin):
     """Управляет пользователями, группами и разрешениями в Django Admin."""
 
-    pass
+    fieldsets = UserAdmin.fieldsets + (
+        (None, {"fields": ("phone_number", "date_of_birth")}),
+    )

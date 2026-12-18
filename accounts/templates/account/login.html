@@ -1,22 +1,23 @@
 {% extends "books/base.html" %}
+{% load i18n %}
 
 {% block content %}
-    <h1>Вход в аккаунт</h1>
+    <h1>{% trans "Login" %}</h1>
 
     <form method="post" action="{% url 'account_login' %}">
         {% csrf_token %}
 
         {{ form.as_p }}
 
-        <button type="submit">
-            Войти
+        <button type="submit" class="btn btn-primary">
+            {% trans "Login" %}
         </button>
     </form>
 
     <p>
-        Нет аккаунта?
+        {% trans "No account?" %}
         <a href="{% url 'account_signup' %}">
-            Зарегистрироваться
+            {% trans "Register" %}
         </a>
     </p>
 {% endblock %}

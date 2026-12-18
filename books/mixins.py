@@ -1,7 +1,7 @@
 import logging
 
 from django.http import HttpResponseForbidden
-
+from django.utils.translation import gettext as _
 
 logger = logging.getLogger(__name__)
 
@@ -13,10 +13,8 @@ class AuthorRequiredMixin:
         """Проверяет, является ли текущий пользователь автором объекта."""
         book = self.get_object()
 
-        if book.author != request.user:
-            return HttpResponseForbidden(
-                "You are not the author of this book."
-            )
+        if book.author_id != request.user.pk and not request.user.is_superuser:
+            return HttpResponseForbidden(_("You are not the author of this book."))
 
         return super().dispatch(request, *args, **kwargs)
 
@@ -36,7 +34,7 @@ class ActionLogMixin:
         """Записывает информацию о запросе в лог."""
         logger.info(
             "%s opened %s with %s request",
-            request.user,
+            request.user.pk,
             self.__class__.__name__,
             request.method,
         )

@@ -3,7 +3,6 @@
 import logging
 import time
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -20,14 +19,12 @@ class RequestLoggingMiddleware:
 
         response = self.get_response(request)
 
-        duration = (
-            time.perf_counter() - start_time
-        ) * 1000
+        duration = (time.perf_counter() - start_time) * 1000
 
         logger.info(
             "%s %s | Status: %s | Duration: %.2f ms",
             request.method,
-            request.path,
+            request.resolver_match.view_name if request.resolver_match else "unknown",
             response.status_code,
             duration,
         )

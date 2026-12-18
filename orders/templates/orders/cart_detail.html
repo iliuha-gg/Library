@@ -1,0 +1,73 @@
+{% extends "books/base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Shopping Cart" %}{% endblock %}
+
+{% block content %}
+
+<h1>{% trans "Shopping Cart" %}</h1>
+
+{% if cart %}
+
+    {% for item in cart %}
+
+        <div class="card mb-3">
+            <div class="card-body">
+
+                <h5>{{ item.book.title }}</h5>
+
+                <p>{% trans "Price" %}: £{{ item.price }}</p>
+                <p>{% trans "Quantity" %}: {{ item.quantity }}</p>
+                <p>{% trans "Total" %}: £{{ item.total_price }}</p>
+
+                <!-- Удаление книги из корзины -->
+                <form
+                    method="post"
+                    action="{% url 'cart_remove' item.book.pk %}"
+                >
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger">
+                        {% trans "Remove" %}
+                    </button>
+                </form>
+
+            </div>
+        </div>
+
+    {% endfor %}
+
+    <h3>{% trans "Total" %}: £{{ cart.get_total_price }}</h3>
+
+    <!-- Оформление заказа -->
+    <a
+        href="{% url 'checkout' %}"
+        class="btn btn-success"
+    >
+        {% trans "Checkout" %}
+    </a>
+
+    <!-- Очистка корзины -->
+    <form
+        method="post"
+        action="{% url 'cart_clear' %}"
+        class="d-inline"
+    >
+        {% csrf_token %}
+
+        <button type="submit" class="btn btn-danger">
+            {% trans "Clear Cart" %}
+        </button>
+    </form>
+
+{% else %}
+
+    <p>{% trans "Your cart is empty." %}</p>
+
+{% endif %}
+
+<a href="{% url 'book_list' %}" class="btn btn-secondary">
+    {% trans "Continue Shopping" %}
+</a>
+
+{% endblock %}

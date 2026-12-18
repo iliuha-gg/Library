@@ -3,6 +3,9 @@
 from django.urls import path
 
 from .views import (
+    available_books,
+    book_stock,
+    available_categories,
     BookCreateView,
     BookDeleteView,
     BookDetailView,
@@ -10,8 +13,10 @@ from .views import (
     BookUpdateView,
 )
 
-
 urlpatterns = [
+    path("available/books/", available_books, name="available_books"),
+    path("available/books/<int:pk>/", book_stock, name="book_stock"),
+    path("available/categories/", available_categories, name="available_categories"),
     path(
         "",
         BookListView.as_view(),

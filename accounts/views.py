@@ -1,3 +1,1 @@
-from django.shortcuts import render
-
-# Create your views here.
+"""Вход и регистрация реализованы через django-allauth."""
