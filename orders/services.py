@@ -5,6 +5,7 @@ from datetime import timedelta
 import stripe
 from django.conf import settings
 from django.db import transaction
+from django.db.models import Sum
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext as _, get_language
@@ -54,16 +55,13 @@ def create_order(request, cart, data):
         ]
     )
 
-    if user is None:
+    def finish_checkout():
+        if user is None:
+            previous = request.session.get("guest_orders", [])
+            request.session["guest_orders"] = [*previous, order.pk]
+        cart.clear()
 
-        def remember_order():
-            request.session["guest_orders"] = [
-                *request.session.get("guest_orders", []),
-                order.pk,
-            ]
-
-        transaction.on_commit(remember_order)
-    transaction.on_commit(cart.clear)
+    transaction.on_commit(finish_checkout)
     language = get_language()
     transaction.on_commit(
         lambda: send_order_confirmation.delay(order.pk, language), robust=True
@@ -82,10 +80,7 @@ def owned_orders(request):
 
 def order_quantities(order):
     """Собирает позиции старых и новых заказов по книгам."""
-    quantities = {}
-    for item in order.items.all():
-        quantities[item.book_id] = quantities.get(item.book_id, 0) + item.quantity
-    return quantities
+    return dict(order.items.values_list("book_id").annotate(total=Sum("quantity")))
 
 
 def release_stock(order):
@@ -103,7 +98,7 @@ def release_stock(order):
 def stripe_sessions():
     """Разрешает только тестовый ключ Stripe."""
     if not settings.STRIPE_SECRET_KEY.startswith("sk_test_") or (
-        settings.FREE_DEMO and not settings.STRIPE_WEBHOOK_SECRET
+        settings.FREE_DEMO and not settings.STRIPE_WEBHOOK_SECRET.startswith("whsec_")
     ):
         raise CheckoutError(_("Payment is temporarily unavailable."))
     client = stripe.StripeClient(
@@ -116,18 +111,25 @@ def stripe_sessions():
 
 def create_checkout_session(order, request):
     """Создаёт одну сессию на попытку без открытой транзакции."""
-    line_items = []
-    for item in order.items.select_related("book").order_by("pk"):
-        line_items.append(
-            {
-                "price_data": {
-                    "currency": settings.STRIPE_CURRENCY,
-                    "product_data": {"name": item.book.title},
-                    "unit_amount": int(item.price * 100),
-                },
-                "quantity": item.quantity,
-            }
-        )
+    line_items = [
+        {
+            "price_data": {
+                "currency": settings.STRIPE_CURRENCY,
+                "product_data": {"name": item.book.title},
+                "unit_amount": int(item.price * 100),
+            },
+            "quantity": item.quantity,
+        }
+        for item in order.items.select_related("book").order_by("pk")
+    ]
+    expires_at = order.payment_started + timedelta(hours=1)
+    key = f"checkout-{order.pk}-{order.payment_started.isoformat()}"
+    attempt = Order.objects.filter(
+        pk=order.pk,
+        payment_started=order.payment_started,
+        stripe_session_id=None,
+        paid=False,
+    )
     try:
         session = stripe_sessions().create(
             params={
@@ -137,33 +139,20 @@ def create_checkout_session(order, request):
                 "success_url": request.build_absolute_uri(reverse("payment_success")),
                 "cancel_url": request.build_absolute_uri(reverse("payment_cancel")),
                 "metadata": {"order_id": str(order.pk)},
-                "expires_at": int(
-                    (order.payment_started + timedelta(hours=1)).timestamp()
-                ),
+                "expires_at": int(expires_at.timestamp()),
             },
-            options={
-                "idempotency_key": f"checkout-{order.pk}-{order.payment_started.isoformat()}"
-            },
+            options={"idempotency_key": key},
         )
     except (stripe.StripeError, CheckoutError) as error:
         # При сетевом сбое Stripe мог принять запрос. Ждём окончания попытки.
         if not isinstance(error, (stripe.APIConnectionError, stripe.APIError)):
             with transaction.atomic():
-                current = Order.objects.select_for_update().get(pk=order.pk)
-                if (
-                    current.payment_started == order.payment_started
-                    and not current.stripe_session_id
-                ):
+                current = attempt.select_for_update().first()
+                if current:
                     release_stock(current)
         raise CheckoutError(_("Payment is temporarily unavailable.")) from error
 
-    updated = Order.objects.filter(
-        pk=order.pk,
-        payment_started=order.payment_started,
-        stripe_session_id=None,
-        paid=False,
-        stock_reserved=True,
-    ).update(stripe_session_id=session.id)
+    updated = attempt.filter(stock_reserved=True).update(stripe_session_id=session.id)
     if not updated:
         raise CheckoutError(_("Payment attempt has changed."))
     order.stripe_session_id = session.id

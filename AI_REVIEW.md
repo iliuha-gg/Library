@@ -204,7 +204,7 @@ class StripeWebhookView(View):
 
     def post(self, request):
         """Проверяет подпись и подтверждает оплату заказа."""
-        if not settings.STRIPE_WEBHOOK_SECRET:
+        if not settings.STRIPE_WEBHOOK_SECRET.startswith("whsec_"):
             return HttpResponse(status=503)
         try:
             event = stripe.Webhook.construct_event(
@@ -287,11 +287,7 @@ Keep the stock filter and bound ORM parameters. Join both relations and order ca
 ### Final
 
 ```python
-class BookListView(
-    ActionLogMixin,
-    InStockOnlyMixin,
-    ListView,
-):
+class BookListView(ActionLogMixin, InStockOnlyMixin, ListView):
     """Отображает список книг с фильтрацией по категории."""
 
     model = Book
@@ -304,11 +300,8 @@ class BookListView(
         queryset = super().get_queryset().select_related("author", "category")
 
         category = self.request.GET.get("category")
-
         if category:
-            queryset = queryset.filter(
-                category__slug=category,
-            )
+            queryset = queryset.filter(category__slug=category)
 
         search = self.request.GET.get("search", "").strip()
         if search:

@@ -1,6 +1,7 @@
 """REST API покупателя."""
 
 from django.shortcuts import get_object_or_404
+from django.utils.translation import gettext as _
 from drf_spectacular.utils import extend_schema
 from rest_framework import mixins, viewsets
 from rest_framework.decorators import action
@@ -40,11 +41,8 @@ class CartViewSet(viewsets.GenericViewSet):
     def cart_response(self, request):
         """Считает стоимость по данным каталога."""
         items = list(Cart(request))
-        return Response(
-            CartSerializer(
-                {"items": items, "total": sum(i["total_price"] for i in items)}
-            ).data
-        )
+        total = sum(item["total_price"] for item in items)
+        return Response(CartSerializer({"items": items, "total": total}).data)
 
     @extend_schema(responses=CartSerializer)
     def list(self, request):
@@ -59,7 +57,9 @@ class CartViewSet(viewsets.GenericViewSet):
         try:
             Cart(request).add(**serializer.validated_data)
         except ValueError as error:
-            raise ValidationError(str(error)) from error
+            raise ValidationError(
+                _("Invalid quantity or insufficient stock.")
+            ) from error
         return self.cart_response(request)
 
     @extend_schema(responses={200: CartSerializer})
@@ -103,11 +103,17 @@ class OrderViewSet(
         try:
             order = create_order(request, Cart(request), serializer.validated_data)
         except CheckoutError as error:
-            raise ValidationError(str(error)) from error
+            raise ValidationError(_("Some books are unavailable.")) from error
         try:
             url = create_checkout_session(order, request)
-        except CheckoutError as error:
-            return Response({"order_id": order.pk, "detail": str(error)}, status=409)
+        except CheckoutError:
+            return Response(
+                {
+                    "order_id": order.pk,
+                    "detail": _("Payment is temporarily unavailable."),
+                },
+                status=409,
+            )
         return Response({"order_id": order.pk, "checkout_url": url}, status=201)
 
     @extend_schema(request=None, responses=PaymentSerializer)
@@ -117,6 +123,8 @@ class OrderViewSet(
         order = self.get_object()
         try:
             url = retry_payment(order, request)
-        except CheckoutError as error:
-            return Response({"detail": str(error)}, status=409)
+        except CheckoutError:
+            return Response(
+                {"detail": _("Payment is temporarily unavailable.")}, status=409
+            )
         return Response({"order_id": order.pk, "checkout_url": url})

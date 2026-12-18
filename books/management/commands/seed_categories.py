@@ -23,9 +23,7 @@ class Command(BaseCommand):
         for name, slug in categories:
             _, created = Category.objects.get_or_create(
                 slug=slug,
-                defaults={
-                    "name": name,
-                },
+                defaults={"name": name},
             )
 
             if created:

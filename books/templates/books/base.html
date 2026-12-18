@@ -19,14 +19,12 @@
 <nav class="navbar navbar-dark bg-dark">
     <div class="container py-2">
 
-        <!-- Название магазина -->
         <a class="navbar-brand" href="{% url 'book_list' %}">
             {% trans "Book Store" %}
         </a>
 
         <div class="d-flex align-items-center flex-wrap gap-2">
 
-            <!-- Список книг -->
             <a
                 class="btn btn-outline-light"
                 href="{% url 'book_list' %}"
@@ -34,7 +32,6 @@
                 {% trans "Books" %}
             </a>
 
-            <!-- Корзина пользователя -->
             <a
                 class="btn btn-outline-light"
                 href="{% url 'cart_detail' %}"
@@ -58,7 +55,6 @@
 
             {% if user.is_authenticated %}
 
-                <!-- Добавление книги при наличии разрешения -->
                 {% if perms.books.add_book %}
                     <a
                         class="btn btn-success"
@@ -68,12 +64,10 @@
                     </a>
                 {% endif %}
 
-                <!-- Имя пользователя -->
                 <span class="text-light mx-2">
                     {% blocktrans with name=user.username %}Hello, {{ name }}!{% endblocktrans %}
                 </span>
 
-                <!-- Выход -->
                 <a
                     class="btn btn-outline-danger"
                     href="{% url 'account_logout' %}"
@@ -83,7 +77,6 @@
 
             {% else %}
 
-                <!-- Вход -->
                 <a
                     class="btn btn-outline-light"
                     href="{% url 'account_login' %}"
@@ -91,7 +84,6 @@
                     {% trans "Login" %}
                 </a>
 
-                <!-- Регистрация -->
                 <a
                     class="btn btn-primary"
                     href="{% url 'account_signup' %}"
@@ -105,9 +97,7 @@
     </div>
 </nav>
 
-<!-- Основное содержимое страницы -->
 <div class="container mt-4">
-    <!-- Уведомления пользователя -->
     {% for message in messages %}
         <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %}">
             {{ message }}

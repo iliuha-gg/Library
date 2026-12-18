@@ -29,27 +29,15 @@ from .signals import catalogue_version
 
 def custom_page_not_found_view(request, exception):
     """Отображает пользовательскую страницу ошибки 404."""
-    return render(
-        request,
-        "error/404.html",
-        status=404,
-    )
+    return render(request, "error/404.html", status=404)
 
 
 def custom_server_error_view(request):
     """Отображает пользовательскую страницу ошибки 500."""
-    return render(
-        request,
-        "error/500.html",
-        status=500,
-    )
+    return render(request, "error/500.html", status=500)
 
 
-class BookListView(
-    ActionLogMixin,
-    InStockOnlyMixin,
-    ListView,
-):
+class BookListView(ActionLogMixin, InStockOnlyMixin, ListView):
     """Отображает список книг с фильтрацией по категории."""
 
     model = Book
@@ -62,11 +50,8 @@ class BookListView(
         queryset = super().get_queryset().select_related("author", "category")
 
         category = self.request.GET.get("category")
-
         if category:
-            queryset = queryset.filter(
-                category__slug=category,
-            )
+            queryset = queryset.filter(category__slug=category)
 
         search = self.request.GET.get("search", "").strip()
         if search:
@@ -84,10 +69,7 @@ class BookListView(
         return context
 
 
-class BookDetailView(
-    ActionLogMixin,
-    DetailView,
-):
+class BookDetailView(ActionLogMixin, DetailView):
     """Отображает подробную информацию о книге."""
 
     model = Book
@@ -117,11 +99,7 @@ class BookDetailView(
 
 
 class BookCreateView(
-    LoginRequiredMixin,
-    PermissionRequiredMixin,
-    ActionLogMixin,
-    AuthorMixin,
-    CreateView,
+    LoginRequiredMixin, PermissionRequiredMixin, ActionLogMixin, AuthorMixin, CreateView
 ):
     """Создаёт новую книгу для авторизованного пользователя."""
 

@@ -16,22 +16,17 @@ class Cart:
             "_auth_user_id"
         ):
             self.key = f"{self.key}_{request.user.pk}"
-        self.cart = self.session.get(
-            self.key,
-            {},
-        )
+        self.cart = self.session.get(self.key, {})
 
     def save(self):
         """Сохраняет изменения корзины в сессии."""
         self.session[self.key] = self.cart
-        self.session.modified = True
 
     def add(self, book, quantity=1):
         """Добавляет книгу в корзину."""
         book_id = str(book.id)
 
-        current_quantity = self.cart.get(book_id, 0)
-        new_quantity = current_quantity + quantity
+        new_quantity = self.cart.get(book_id, 0) + quantity
 
         if quantity < 1 or new_quantity > book.stock:
             raise ValueError(_("Invalid quantity or insufficient stock."))
@@ -40,7 +35,6 @@ class Cart:
             raise ValueError(_("This book is unavailable."))
 
         self.cart[book_id] = new_quantity
-
         self.save()
 
     def remove(self, book):
@@ -58,11 +52,7 @@ class Cart:
 
     def __iter__(self):
         """Возвращает книги, количество и стоимость."""
-        books = Book.objects.filter(
-            id__in=self.cart.keys(),
-        )
-
-        for book in books:
+        for book in Book.objects.filter(pk__in=self.cart):
             quantity = self.cart[str(book.id)]
 
             yield {

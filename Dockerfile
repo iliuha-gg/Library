@@ -1,7 +1,7 @@
 FROM python:3.14-alpine3.25 AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
-RUN apk upgrade --no-cache && apk add --no-cache tzdata gettext
+RUN apk upgrade --no-cache && apk add --no-cache gettext
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && pip check
 ENTRYPOINT ["/bin/sh", "/app/docker-entrypoint.sh"]

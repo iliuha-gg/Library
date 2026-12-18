@@ -136,7 +136,7 @@ class StripeWebhookView(View):
 
     def post(self, request):
         """Проверяет подпись и подтверждает оплату заказа."""
-        if not settings.STRIPE_WEBHOOK_SECRET:
+        if not settings.STRIPE_WEBHOOK_SECRET.startswith("whsec_"):
             return HttpResponse(status=503)
         try:
             event = stripe.Webhook.construct_event(

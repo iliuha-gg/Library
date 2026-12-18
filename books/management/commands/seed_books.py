@@ -21,9 +21,7 @@ class Command(BaseCommand):
         """Создаёт тестовые данные для книжного магазина."""
         if options["if_empty"] and Book.objects.exists():
             return
-        user, _ = User.objects.get_or_create(
-            username="demo_user",
-        )
+        user, _ = User.objects.get_or_create(username="demo_user")
 
         categories_data = [
             ("Fantasy", "fantasy"),
@@ -38,9 +36,7 @@ class Command(BaseCommand):
         for name, slug in categories_data:
             category, _ = Category.objects.get_or_create(
                 slug=slug,
-                defaults={
-                    "name": name,
-                },
+                defaults={"name": name},
             )
             categories.append(category)
 
@@ -68,7 +64,7 @@ class Command(BaseCommand):
                 defaults={
                     "author": user,
                     "price": random.randint(10, 150),
-                    "description": (f"Описание книги {title}."),
+                    "description": f"Описание книги {title}.",
                     "stock": random.randint(0, 20),
                     "category": random.choice(categories),
                 },

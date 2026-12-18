@@ -1,8 +1,9 @@
 """Главные URL-маршруты проекта."""
 
+from django.conf import settings
 from django.contrib import admin
 from django.urls import include, path
-from django.conf import settings
+
 from .views import health, live
 
 urlpatterns = [
@@ -12,7 +13,7 @@ urlpatterns = [
     path("i18n/", include("django.conf.urls.i18n")),
     path("admin/", admin.site.urls),
     path("", include("books.urls")),
-    path("", include("accounts.urls")),
+    path("accounts/", include("allauth.urls")),
     path("", include("orders.urls")),
 ]
 

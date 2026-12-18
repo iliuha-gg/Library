@@ -83,14 +83,16 @@ def check_reservations(after=None):
     pending = Order.objects.filter(
         stock_reserved=True, paid=False, payment_started__lt=cutoff
     )
+    orders = pending
     if after is not None:
         # В демо за один запрос проверяем один резерв по кругу.
         order = pending.filter(pk__gt=after).first() or pending.first()
         if not order:
             return
         cache.set("demo:last-order", order.pk, 3600)
-        pending = [order]
-    for order in pending:
+        orders = [order]
+
+    for order in orders:
         if order.stripe_session_id:
             try:
                 session = stripe_sessions().retrieve(order.stripe_session_id)
@@ -98,18 +100,14 @@ def check_reservations(after=None):
                 logger.warning("Unknown Stripe session for order %s", order.pk)
                 continue
             process_session(session)
-        else:
-            with transaction.atomic():
-                current = (
-                    Order.objects.select_for_update()
-                    .filter(
-                        pk=order.pk,
-                        stripe_session_id=None,
-                        paid=False,
-                        stock_reserved=True,
-                        payment_started__lt=cutoff,
-                    )
-                    .first()
-                )
-                if current:
-                    release_stock(current)
+            continue
+
+        # За время ожидания блокировки у заказа могла появиться сессия.
+        with transaction.atomic():
+            current = (
+                pending.select_for_update()
+                .filter(pk=order.pk, stripe_session_id=None)
+                .first()
+            )
+            if current:
+                release_stock(current)

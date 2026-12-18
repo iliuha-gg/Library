@@ -313,3 +313,15 @@ def test_protected_catalogue(buyer, reader, book, order):
     assert buyer.delete(f"/api/books/{book.pk}/").status_code == 400
     assert buyer.delete(f"/api/categories/{book.category_id}/").status_code == 400
     assert order.items.get().book == book
+
+
+def test_payment_error_is_private(buyer, order, monkeypatch):
+    from orders.services import CheckoutError
+
+    def failed_payment(order, request):
+        raise CheckoutError("internal details")
+
+    monkeypatch.setattr("orders.api.retry_payment", failed_payment)
+    response = buyer.post(f"/api/orders/{order.pk}/pay/")
+    assert response.status_code == 409
+    assert response.json() == {"detail": "Payment is temporarily unavailable."}

@@ -364,7 +364,8 @@ def test_live_key_rejected(settings):
 
 def test_demo_requires_public_webhook(settings, client, book, address, sandbox):
     settings.FREE_DEMO = True
-    settings.STRIPE_WEBHOOK_SECRET = ""
+    settings.STRIPE_WEBHOOK_SECRET = "disabled"
+    assert client.post("/payment/webhook/").status_code == 503
     client.post(f"/cart/add/{book.pk}/")
     assert client.post("/checkout/", address).url == "/orders/"
     sandbox.create.assert_not_called()

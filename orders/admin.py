@@ -9,12 +9,7 @@ class OrderItemInline(admin.TabularInline):
     model = OrderItem
     extra = 0
 
-    readonly_fields = (
-        "book",
-        "price",
-        "quantity",
-        "get_cost",
-    )
+    readonly_fields = ("book", "price", "quantity", "get_cost")
 
     can_delete = False
 
@@ -37,17 +32,9 @@ class OrderAdmin(admin.ModelAdmin):
         "get_total_cost",
     )
 
-    list_filter = (
-        "paid",
-        "stock_reserved",
-        "created_at",
-    )
+    list_filter = ("paid", "stock_reserved", "created_at")
 
-    search_fields = (
-        "first_name",
-        "last_name",
-        "email",
-    )
+    search_fields = ("first_name", "last_name", "email")
 
     readonly_fields = (
         "created_at",
