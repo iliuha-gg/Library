@@ -371,3 +371,17 @@ def test_demo_requires_public_webhook(settings, client, book, address, sandbox):
     sandbox.create.assert_not_called()
     book.refresh_from_db()
     assert book.stock == 3
+
+
+@pytest.mark.django_db(transaction=True)
+def test_checkout_without_email(client, book, address, settings, sandbox):
+    settings.FREE_DEMO = True
+    settings.ORDER_EMAIL_ENABLED = False
+    client.post(f"/cart/add/{book.pk}/")
+    with patch("orders.tasks.send_mail") as send:
+        assert client.post("/checkout/", address).url.endswith("/pay")
+        send.assert_not_called()
+    order = Order.objects.get()
+    assert order.stock_reserved and not order.confirmation_sent
+    assert order.get_total_cost() == book.price
+    sandbox.create.assert_called_once()

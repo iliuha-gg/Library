@@ -27,6 +27,8 @@ logger = logging.getLogger(__name__)
 )
 def send_order_confirmation(order_id, language):
     """Отправляет одно подтверждение после создания заказа."""
+    if not settings.ORDER_EMAIL_ENABLED:
+        return
     with transaction.atomic(), translation.override(language):
         order = Order.objects.select_for_update().get(pk=order_id)
         if order.confirmation_sent:

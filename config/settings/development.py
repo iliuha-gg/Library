@@ -3,6 +3,12 @@
 from .base import DEBUG, INSTALLED_APPS, MIDDLEWARE
 from .base import *  # noqa: F401,F403
 
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+    },
+}
+
 if DEBUG:
     INSTALLED_APPS.append("debug_toolbar")
     MIDDLEWARE.append("debug_toolbar.middleware.DebugToolbarMiddleware")

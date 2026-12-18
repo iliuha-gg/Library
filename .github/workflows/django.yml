@@ -86,6 +86,7 @@ jobs:
           docker run --rm -e DJANGO_SECRET_KEY="$(openssl rand -hex 48)" \
             -e DJANGO_ALLOWED_HOSTS=localhost -e POSTGRES_USER=ci -e POSTGRES_DB=ci \
             -e POSTGRES_PASSWORD=ci -e SMTP_HOST=localhost -e SMTP_USER=ci -e SMTP_PASSWORD=ci \
+            -e DEFAULT_FROM_EMAIL=test@example.org \
             library:ci sh -ec '
               for file in .env .git .idea .venv Report.local.md Study.local.md; do
                 test ! -e "/app/$file"
@@ -93,6 +94,8 @@ jobs:
               python manage.py check --deploy --fail-level WARNING
               FREE_DEMO=true python manage.py check --deploy --fail-level WARNING
               python manage.py collectstatic --noinput
+              unset SMTP_HOST SMTP_USER SMTP_PASSWORD DEFAULT_FROM_EMAIL
+              FREE_DEMO=true python manage.py check --deploy --fail-level WARNING
             '
       - name: Scan local image
         run: >-

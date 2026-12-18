@@ -50,16 +50,23 @@ STORAGES = {
 if os.getenv("SENTRY_DSN"):
     sentry_sdk.init(dsn=os.environ["SENTRY_DSN"], send_default_pii=False)
 
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
-        "OPTIONS": {
-            "host": os.environ["SMTP_HOST"],
-            "port": int(os.getenv("SMTP_PORT", "587")),
-            "username": os.environ["SMTP_USER"],
-            "password": os.environ["SMTP_PASSWORD"],
-            "use_tls": True,
-            "timeout": 5 if FREE_DEMO else 10,
-        },
+ORDER_EMAIL_ENABLED = not FREE_DEMO or all(
+    os.getenv(key)
+    for key in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "DEFAULT_FROM_EMAIL")
+)
+if ORDER_EMAIL_ENABLED:
+    MAILERS = {
+        "default": {
+            "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+            "OPTIONS": {
+                "host": os.environ["SMTP_HOST"],
+                "port": int(os.getenv("SMTP_PORT", "587")),
+                "username": os.environ["SMTP_USER"],
+                "password": os.environ["SMTP_PASSWORD"],
+                "use_tls": True,
+                "timeout": 5 if FREE_DEMO else 10,
+            },
+        }
     }
-}
+else:
+    ACCOUNT_ADAPTER = "accounts.adapter.DemoAccountAdapter"

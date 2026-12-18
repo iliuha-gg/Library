@@ -168,6 +168,7 @@ def test_render_settings(monkeypatch):
     monkeypatch.setenv("FREE_DEMO", "true")
     monkeypatch.setenv("DJANGO_DEBUG", "true")
     monkeypatch.setenv("RENDER_EXTERNAL_HOSTNAME", "library.example.org")
+    monkeypatch.setenv("DEFAULT_FROM_EMAIL", "test@example.org")
     monkeypatch.setenv("SMTP_PORT", "2525")
     for key in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD"):
         monkeypatch.setenv(key, "test")
@@ -176,8 +177,37 @@ def test_render_settings(monkeypatch):
     assert config["ALLOWED_HOSTS"] == ["library.example.org"]
     assert config["CSRF_TRUSTED_ORIGINS"] == ["https://library.example.org"]
     assert config["SESSION_COOKIE_SECURE"] and config["CSRF_COOKIE_SECURE"]
+    assert config["ORDER_EMAIL_ENABLED"]
     assert config["MAILERS"]["default"]["OPTIONS"]["port"] == 2525
     assert "orders.middleware.DemoMaintenanceMiddleware" in config["MIDDLEWARE"]
     monkeypatch.setenv("DJANGO_ALLOWED_HOSTS", "*")
     with pytest.raises(ValueError):
         runpy.run_module("config.settings.production")
+
+
+def test_demo_without_smtp(monkeypatch):
+    import runpy
+
+    monkeypatch.setenv("FREE_DEMO", "true")
+    monkeypatch.setenv("DJANGO_ALLOWED_HOSTS", "library.example.org")
+    for key in ("SMTP_HOST", "SMTP_USER", "SMTP_PASSWORD", "DEFAULT_FROM_EMAIL"):
+        monkeypatch.delenv(key, raising=False)
+    config = runpy.run_module("config.settings.production")
+    assert not config["ORDER_EMAIL_ENABLED"]
+    assert "MAILERS" not in config
+    assert config["ACCOUNT_ADAPTER"] == "accounts.adapter.DemoAccountAdapter"
+    monkeypatch.setenv("FREE_DEMO", "false")
+    with pytest.raises(KeyError, match="SMTP_HOST"):
+        runpy.run_module("config.settings.production")
+
+
+def test_local_mail_stays_in_console(monkeypatch):
+    import runpy
+
+    monkeypatch.setattr("config.settings.base.DEBUG", False)
+    config = runpy.run_module("config.settings.development")
+    assert config["ORDER_EMAIL_ENABLED"]
+    assert (
+        config["MAILERS"]["default"]["BACKEND"]
+        == "django.core.mail.backends.console.EmailBackend"
+    )

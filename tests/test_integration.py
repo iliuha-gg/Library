@@ -369,3 +369,21 @@ def test_card_cart_csrf(client, book):
     token = page.split('csrfmiddlewaretoken" value="')[-1].split('"')[0]
     result = guest.post(f"/cart/add/{book.pk}/", {"csrfmiddlewaretoken": token})
     assert result.status_code == 302 and str(book.pk) in guest.session["cart"]
+
+
+def test_demo_signup_without_smtp(client, db, settings, mailoutbox):
+    from allauth.account.models import EmailAddress
+
+    settings.ACCOUNT_ADAPTER = "accounts.adapter.DemoAccountAdapter"
+    response = client.post(
+        "/accounts/signup/",
+        dict(
+            username="demo_reader",
+            email="demo_reader@example.org",
+            password1="Demo-reader-test-82!",
+            password2="Demo-reader-test-82!",
+        ),
+    )
+    assert response.status_code == 302 and "_auth_user_id" in client.session
+    assert not EmailAddress.objects.get(email="demo_reader@example.org").verified
+    assert not mailoutbox
